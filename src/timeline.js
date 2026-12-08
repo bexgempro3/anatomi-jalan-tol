@@ -235,11 +235,11 @@ export function evaluateTimeline(t) {
     const u = invLerp(22.0, 33.0, t);
 
     // Phase 1 (22.0..25.8): low crown-level shot revealing 2% lateral tilt
-    // Phase 2 (25.8..33.0): crane/pan smoothly onto U-ditch & grates in x = -2 .. +8 zone
+    // Phase 2 (25.8..33.0): crane high enough to look straight down into rushing U-ditch water!
     const panP = smoothstep(25.6, 29.0, t);
-    camPos = lerpVec([-14.5, 3.05, 3.8], [5.8, 3.9, 13.6], panP);
-    camLook = lerpVec([1.5, 2.35, 2.8], [2.4, 1.85, 7.6], panP);
-    fov = lerp(64, 50, panP);
+    camPos = lerpVec([-16.8, 3.15, 3.6], [5.4, 5.15, 13.0], panP);
+    camLook = lerpVec([1.5, 2.35, 2.8], [2.2, 1.72, 7.95], panP);
+    fov = lerp(62, 48, panP);
 
     rain = smoothstep(22.2, 23.6, t) * (1 - smoothstep(32.0, 33.0, t));
     rainAlpha = rain;
@@ -249,9 +249,9 @@ export function evaluateTimeline(t) {
     focus = [2, 2, 4];
     shadowRadius = 20;
 
-    // Silver sedan cruising across wet road kicking fine wheel mist
+    // Silver sedan starts cleanly ahead of camPos (-16.8) and sweeps through wet spray
     aSedanA.visible = true;
-    aSedanA.x = lerp(-19.5, 11.5, invLerp(23.5, 32.2, t));
+    aSedanA.x = lerp(-12.2, 11.5, invLerp(22.0, 32.4, t));
     aSedanA.z = 4.65;
     aSedanA.dist = 60 + aSedanA.x;
     sprayOrigin = {
@@ -343,11 +343,11 @@ export function evaluateTimeline(t) {
       const u = invLerp(41.0, 45.0, t);
       aSedanA.visible = true;
       aSedanA.x = lerp(-17.0, -2.0, u);
-      // Outer sedan grazes W-beam guardrail cleanly around x = -11.0 without post clipping
+      // Outer sedan grazes W-beam guardrail cleanly around x = -11.0 without rail penetration
       const hitCenter = 0.36;
       const graze = Math.exp(-Math.pow((u - hitCenter) / 0.24, 2));
-      aSedanA.z = 5.02 + graze * 0.88; // right body edge reaches 6.81m kissing rail inner face
-      aSedanA.yaw = u < hitCenter ? -0.055 * graze : 0.065 * graze;
+      aSedanA.z = 4.92 + graze * 0.72; // right bumper cleanly meets inner rail face
+      aSedanA.yaw = u < hitCenter ? -0.048 * graze : 0.058 * graze;
       aSedanA.dist = 120 + aSedanA.x;
 
       // Guardrail elastic spring flex & rebound at x = -11.2 (clear of U-ditch zone!)
@@ -453,11 +453,11 @@ export function evaluateTimeline(t) {
     focus = [32, 9.2, 1.5];
     shadowRadius = 11;
 
-    // Macro 85mm telephoto framing locked/gliding across finger joint at x = 32.0, y = 9.25
+    // Macro telephoto framing cleanly capturing wheel + interlocking steel teeth
     const glide = smoothstep(58.85, 69.5, t);
-    camPos = lerpVec([29.1, 10.65, 5.2], [29.6, 10.05, 4.7], glide);
-    camLook = lerpVec([32.0, 9.26, 0.8], [32.05, 9.36, 1.65], glide);
-    fov = 26; // crisp ~78mm telephoto macro
+    camPos = lerpVec([28.4, 10.75, 5.9], [28.8, 10.25, 5.4], glide);
+    camLook = lerpVec([32.0, 9.26, 0.8], [32.05, 9.40, 1.65], glide);
+    fov = 28; // crisp ~75mm telephoto macro
 
     // Thermal expansion cycle: warms up smoothly (59.3..63.2) then cools slightly
     const heatCycle = Math.sin(clamp(invLerp(59.3, 64.5, t), 0, 1) * Math.PI);

@@ -235,13 +235,13 @@ export function createCutawayStage(textures) {
     addRoadStrip(x, x + 1.8, 3.62, 0.14, markWhiteMat);
   }
 
-  // 6. 45-Degree Load Dispersion Force Cones (following Hero Truck axles in S2)
+  // 6. 45-Degree Load Dispersion Force Cones (3D interior cones + front-cutaway 45° stress wedges at z=+7.43)
   const loadConeGroup = new THREE.Group();
   root.add(loadConeGroup);
   const coneMat = new THREE.MeshPhysicalMaterial({
     color: PALETTE.TRUCK_ORANGE,
     emissive: PALETTE.TRUCK_ORANGE,
-    emissiveIntensity: 0.25,
+    emissiveIntensity: 0.35,
     transparent: true,
     opacity: 0.0,
     roughness: 0.3,
@@ -249,39 +249,67 @@ export function createCutawayStage(textures) {
     depthWrite: false,
   });
   const ringMat = new THREE.MeshBasicMaterial({
-    color: 0xffa652,
+    color: 0xffb366,
     transparent: true,
     opacity: 0.0,
     depthWrite: false,
   });
+  const wedgeMat = new THREE.MeshBasicMaterial({
+    color: PALETTE.TRUCK_ORANGE,
+    transparent: true,
+    opacity: 0.0,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+  });
 
-  // Build 3 axle cones (front steer, drive, rear tandem)
+  // Front cutaway 45-degree trapezoidal pressure slice (visible right on the exposed strata wall!)
+  const coneH = 2.02;
+  const wedgeShape = new THREE.Shape();
+  wedgeShape.moveTo(-0.28, 0.0);
+  wedgeShape.lineTo(0.28, 0.0);
+  wedgeShape.lineTo(2.15, -coneH);
+  wedgeShape.lineTo(-2.15, -coneH);
+  wedgeShape.closePath();
+  const wedgeGeo = new THREE.ShapeGeometry(wedgeShape);
+
+  // Build 3 axle cones + cutaway wedges (front steer, drive, rear tandem)
   const axleOffsets = [3.35, 0.85, -2.95];
   const cones = axleOffsets.map((ax) => {
     const cg = new THREE.Group();
-    // Cone spans from tire patch (y=2.22) down to subgrade bottom (y=0.12) => height ~ 2.1m
-    // At 45 deg, bottom radius = topRadius + 2.1m * 0.9
-    const coneH = 2.08;
     const frustumGeo = new THREE.CylinderGeometry(0.24, 2.05, coneH, 28, 1, true);
     const frustum = new THREE.Mesh(frustumGeo, coneMat);
     frustum.position.y = -coneH * 0.5;
     cg.add(frustum);
 
-    // 4 concentric stress-contour rings inside the cone
+    // Front cutaway 45° stress projection slice pinned flush on z = +7.425m
+    const wedge = new THREE.Mesh(wedgeGeo, wedgeMat);
+    wedge.position.set(0, 0, 0);
+    cg.add(wedge);
+
+    // 4 concentric stress-contour bars & rings
     const rings = [];
+    const bars = [];
     for (let r = 0; r < 4; r++) {
-      const frac = (r + 1) / 4.2;
-      const rad = lerp(0.26, 1.98, frac);
+      const frac = (r + 1) / 4.3;
+      const rad = lerp(0.28, 1.96, frac);
       const rg = new THREE.TorusGeometry(rad, 0.024, 8, 28);
       rg.rotateX(Math.PI / 2);
       const rm = new THREE.Mesh(rg, ringMat);
       rm.position.y = -frac * coneH;
       cg.add(rm);
       rings.push(rm);
+
+      const barW = lerp(0.65, 3.85, frac);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(barW, 0.045, 0.04), ringMat);
+      bar.position.set(0, -frac * coneH, 0);
+      cg.add(bar);
+      bars.push(bar);
     }
     cg.position.set(ax, CROWN_BASE_Y + roadCrownDrop(3.6), 3.6);
     loadConeGroup.add(cg);
-    return { group: cg, axleOffset: ax, rings };
+    return { group: cg, axleOffset: ax, wedge, rings, bars };
   });
 
   // 7. 2% Cross-Slope Drainage: U-Ditch Channels along x: -3.5..+10 (leaving x: -22..-3.5 clear for full strata cutaway!)
@@ -470,19 +498,24 @@ export function createCutawayStage(textures) {
     asphaltMat.clearcoat = lerp(0.0, 0.92, wetness);
     asphaltMat.color.setHex(0xffffff).lerp(new THREE.Color(0x98a2ac), wetness * 0.55);
 
-    // 45-degree load dispersion cones
+    // 45-degree load dispersion cones + cutaway wall stress wedges
     loadConeGroup.visible = loadAlpha > 0.01;
     if (loadConeGroup.visible) {
-      coneMat.opacity = loadAlpha * 0.28;
-      ringMat.opacity = loadAlpha * 0.72;
+      coneMat.opacity = loadAlpha * 0.32;
+      ringMat.opacity = loadAlpha * 0.88;
+      wedgeMat.opacity = loadAlpha * 0.44;
+      const wallDZ = halfW + 0.03 - loadZ;
       cones.forEach((c, idx) => {
         c.group.position.x = loadX + c.axleOffset;
         c.group.position.y = CROWN_BASE_Y + roadCrownDrop(loadZ) + aspLift - loadDeflect;
         c.group.position.z = loadZ;
+        c.wedge.position.z = wallDZ;
         c.rings.forEach((ring, ri) => {
           const pulse = ((t * 1.4 - ri * 0.22 - idx * 0.1) % 1 + 1) % 1;
           const s = 0.88 + pulse * 0.18;
           ring.scale.set(s, 1, s);
+          c.bars[ri].position.z = wallDZ;
+          c.bars[ri].scale.set(0.92 + pulse * 0.12, 1, 1);
         });
       });
     }
