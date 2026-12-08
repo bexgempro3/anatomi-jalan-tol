@@ -9,9 +9,13 @@ on:
       chunks:
         description: "Parallel chunk count (max 16)"
         default: "16"
+      merge_from_run:
+        description: "Optional existing run ID to merge without re-rendering chunks"
+        default: ""
 
 jobs:
   bundle:
+    if: ${{ inputs.merge_from_run == '' }}
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -74,6 +78,7 @@ jobs:
 
   render:
     needs: bundle
+    if: ${{ inputs.merge_from_run == '' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -113,12 +118,22 @@ jobs:
 
   merge:
     needs: [bundle, render]
+    if: ${{ always() && ((inputs.merge_from_run != '' && !cancelled()) || (needs.bundle.result == 'success' && needs.render.result == 'success')) }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download Audio & All Rendered Chunks
+      - name: Download Audio & All Rendered Chunks (Current Run)
+        if: ${{ inputs.merge_from_run == '' }}
         uses: actions/download-artifact@v4
         with:
           path: work
+
+      - name: Download Audio & All Rendered Chunks (Existing Run)
+        if: ${{ inputs.merge_from_run != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p work
+          gh run download "${{ inputs.merge_from_run }}" --repo "${{ github.repository }}" -D work
 
       - name: Install FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -137,7 +152,7 @@ jobs:
             import json, re, sys
             txt = sys.stdin.read()
             m = json.loads(re.search(r"\{[\s\S]*?\"input_i\"[\s\S]*?\}", txt).group(0))
-            print(f"loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I={m[\"input_i\"]}:measured_TP={m[\"input_tp\"]}:measured_LRA={m[\"input_lra\"]}:measured_thresh={m[\"input_thresh\"]}:offset={m[\"target_offset\"]},aformat=sample_rates=48000:channel_layouts=stereo,apad")
+            print("loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset},aformat=sample_rates=48000:channel_layouts=stereo,apad".format(**m))
             ' <<< "$LN_RAW")
 
           ffmpeg -y -loglevel error \
