@@ -158,16 +158,16 @@ export function evaluateTimeline(t) {
   else if (t < 22.0) {
     curtainDrop = 1.0;
     const uCam = easeInOutCubic(invLerp(5.15, 21.5, t));
-    // Side-oblique cutaway framing showing strata edge & road surface cleanly
-    camPos = lerpVec([-4.5, 5.2, 16.2], [-3.8, 3.8, 14.5], smoothstep(5.15, 12.0, t));
-    camLook = lerpVec([-5.2, 1.5, 1.8], [-5.4, 2.15, 3.2], smoothstep(5.15, 12.0, t));
+    // Side-oblique cutaway framing centered on pure cutaway showcase zone (x: -20 .. -4)
+    camPos = lerpVec([-4.5, 5.2, 16.2], [-10.8, 4.1, 15.6], smoothstep(5.15, 12.0, t));
+    camLook = lerpVec([-5.2, 1.5, 1.8], [-11.5, 2.05, 3.2], smoothstep(5.15, 12.0, t));
     if (t > 15.5) {
       const pu = smoothstep(15.5, 21.8, t);
-      camPos = lerpVec([-3.8, 3.8, 14.5], [-4.2, 3.35, 13.6], pu);
-      camLook = lerpVec([-5.4, 2.15, 3.2], [-5.0, 1.45, 4.4], pu);
+      camPos = lerpVec([-10.8, 4.1, 15.6], [-8.8, 3.45, 13.8], pu);
+      camLook = lerpVec([-11.5, 2.05, 3.2], [-9.2, 1.45, 4.4], pu);
     }
-    fov = lerp(46, 50, uCam);
-    focus = [-5.5, 1.8, 2];
+    fov = lerp(46, 48, uCam);
+    focus = [-11, 1.8, 2];
     shadowRadius = 21;
 
     // Staggered architectural layer lift (5.4s .. 14.8s), then lock shut (15.1s .. 16.4s)
@@ -178,19 +178,19 @@ export function evaluateTimeline(t) {
     };
 
     soilLift = 0.0; // subgrade anchored on plinth
-    aggLift = 0.42 * liftEnvelope(8.8, 15.1);
-    concLift = 0.96 * liftEnvelope(10.8, 15.1);
-    aspLift = 1.54 * liftEnvelope(13.2, 15.1);
+    aggLift = 0.55 * liftEnvelope(8.6, 15.1);
+    concLift = 1.18 * liftEnvelope(10.6, 15.1);
+    aspLift = 1.84 * liftEnvelope(13.0, 15.1);
     dowelHighlight = smoothstep(11.6, 12.6, t) * (1 - smoothstep(14.8, 15.6, t));
 
-    // Callouts pinned to cutaway edge x = -2.2, z = +7.35 during exploded view
+    // Callouts pinned well inside safe horizontal margins on the open cutaway face (x: -17..-6)
     if (t >= 6.0 && t <= 15.4) {
       const cA = (t0, t1) => smoothstep(t0, t0 + 0.4, t) * (1 - smoothstep(t1 - 0.35, t1, t));
       callouts.push(
-        { world: [-10.5, 0.7 + soilLift, 7.35], dx: -52, dy: 16, label: "TANAH DASAR", alpha: cA(6.0, 15.2) },
-        { world: [-8.2, 1.52 + aggLift, 7.35], dx: 48, dy: 14, label: "AGREGAT BATU PECAH", alpha: cA(9.2, 15.2) },
-        { world: [-6.0, 1.95 + concLift, 7.35], dx: -54, dy: -16, label: "BETON + BATANG DOWEL", alpha: cA(11.4, 15.3) },
-        { world: [-3.5, 2.22 + aspLift, 7.35], dx: 48, dy: -22, label: "LAPIS AUS ASPAL", alpha: cA(13.4, 15.3) }
+        { world: [-15.2, 0.62 + soilLift, 7.35], dx: 42, dy: 18, label: "TANAH DASAR", alpha: cA(6.0, 15.2) },
+        { world: [-12.5, 1.48 + aggLift, 7.35], dx: 44, dy: 14, label: "AGREGAT BATU PECAH", alpha: cA(9.2, 15.2) },
+        { world: [-10.0, 1.94 + concLift, 7.35], dx: -44, dy: -18, label: "BETON + DOWEL", alpha: cA(11.4, 15.3) },
+        { world: [-7.5, 2.22 + aspLift, 7.35], dx: 42, dy: -22, label: "LAPIS AUS ASPAL", alpha: cA(13.4, 15.3) }
       );
     }
 
@@ -234,19 +234,19 @@ export function evaluateTimeline(t) {
     curtainDrop = 1.0;
     const u = invLerp(22.0, 33.0, t);
 
-    // Phase 1 (22.0..26.5): low crown-level shot revealing 2% lateral tilt
-    // Phase 2 (26.5..33.0): crane/pan smoothly to front edge grill & U-ditch cutaway
-    const panP = smoothstep(25.8, 29.2, t);
-    camPos = lerpVec([-14.5, 3.05, 3.8], [-3.2, 3.7, 13.4], panP);
-    camLook = lerpVec([1.5, 2.35, 2.8], [-5.2, 1.85, 7.6], panP);
-    fov = lerp(64, 52, panP);
+    // Phase 1 (22.0..25.8): low crown-level shot revealing 2% lateral tilt
+    // Phase 2 (25.8..33.0): crane/pan smoothly onto U-ditch & grates in x = -2 .. +8 zone
+    const panP = smoothstep(25.6, 29.0, t);
+    camPos = lerpVec([-14.5, 3.05, 3.8], [5.8, 3.9, 13.6], panP);
+    camLook = lerpVec([1.5, 2.35, 2.8], [2.4, 1.85, 7.6], panP);
+    fov = lerp(64, 50, panP);
 
     rain = smoothstep(22.2, 23.6, t) * (1 - smoothstep(32.0, 33.0, t));
     rainAlpha = rain;
     wetness = smoothstep(22.5, 24.4, t) * (1 - smoothstep(32.4, 33.0, t) * 0.4);
     waterFlowAlpha = smoothstep(24.6, 26.2, t) * (1 - smoothstep(32.2, 33.0, t));
 
-    focus = [-5, 2, 4];
+    focus = [2, 2, 4];
     shadowRadius = 20;
 
     // Silver sedan cruising across wet road kicking fine wheel mist
@@ -269,8 +269,8 @@ export function evaluateTimeline(t) {
     if (t >= 25.4 && t <= 32.0) {
       const ca = smoothstep(25.4, 26.0, t) * (1 - smoothstep(31.4, 32.0, t));
       callouts.push(
-        { world: [-4.5, CROWN_BASE_Y - 0.06, 4.2], dx: -44, dy: -36, label: "KEMIRINGAN 2.0%", color: "#3E92CC", alpha: ca },
-        { world: [-6.8, 1.65, 8.05], dx: 46, dy: 14, label: "SALURAN U-DITCH", color: "#3E92CC", alpha: ca * smoothstep(26.5, 27.5, t) }
+        { world: [1.5, CROWN_BASE_Y - 0.06, 4.2], dx: -44, dy: -36, label: "KEMIRINGAN 2.0%", color: "#3E92CC", alpha: ca },
+        { world: [3.2, 1.68, 8.05], dx: 46, dy: 14, label: "SALURAN U-DITCH", color: "#3E92CC", alpha: ca * smoothstep(26.5, 27.5, t) }
       );
     }
   }
@@ -342,26 +342,26 @@ export function evaluateTimeline(t) {
     } else {
       const u = invLerp(41.0, 45.0, t);
       aSedanA.visible = true;
-      aSedanA.x = lerp(-10.0, 5.0, u);
-      // Outer sedan grazes W-beam guardrail around t = 42.1s (x ~ -5.8)
-      const hitCenter = 0.34;
+      aSedanA.x = lerp(-17.0, -2.0, u);
+      // Outer sedan grazes W-beam guardrail cleanly around x = -11.0 without post clipping
+      const hitCenter = 0.36;
       const graze = Math.exp(-Math.pow((u - hitCenter) / 0.24, 2));
-      aSedanA.z = 5.05 + graze * 0.96; // right edge reaches ~6.92m contacting rail
+      aSedanA.z = 5.02 + graze * 0.88; // right body edge reaches 6.81m kissing rail inner face
       aSedanA.yaw = u < hitCenter ? -0.055 * graze : 0.065 * graze;
       aSedanA.dist = 120 + aSedanA.x;
 
-      // Guardrail elastic spring flex & rebound!
-      flexCenterX = -4.8;
+      // Guardrail elastic spring flex & rebound at x = -11.2 (clear of U-ditch zone!)
+      flexCenterX = -11.2;
       flexAmount = Math.max(-0.04, springImpulse(t - 41.95, 16, 0.42) * 0.34);
       studPulseX = aSedanA.x;
 
-      camPos = [-12.0, 3.85, 11.4];
-      camLook = [-4.2, 2.8, 6.7];
+      camPos = [-17.5, 4.1, 11.8];
+      camLook = [-10.5, 2.8, 6.4];
       fov = 40;
 
       if (t >= 41.3 && t <= 44.5) {
         callouts.push({
-          world: [-4.8, CROWN_BASE_Y + 0.65, 7.02],
+          world: [-11.2, CROWN_BASE_Y + 0.65, 7.02],
           dx: 42,
           dy: -38,
           label: "GUARDRAIL W-BEAM",
@@ -396,9 +396,9 @@ export function evaluateTimeline(t) {
       peelOpen = 0.0;
     } else {
       const u = easeInOutCubic(invLerp(50.2, 58.85, t));
-      camPos = lerpVec([16.8, 7.35, 12.2], [24.8, 8.35, 10.6], smoothstep(50.2, 54.5, t));
-      camLook = lerpVec([23.8, 7.65, 0.5], [24.6, 8.2, 1.4], smoothstep(50.2, 54.5, t));
-      fov = 40;
+      camPos = lerpVec([16.8, 7.35, 12.2], [24.2, 8.65, 15.8], smoothstep(50.2, 54.5, t));
+      camLook = lerpVec([23.8, 7.65, 0.5], [24.4, 8.65, 0.8], smoothstep(50.2, 54.5, t));
+      fov = 42;
 
       // Segment slides cleanly into lock (50.35 .. 52.3s)
       segSlide = springStep(t - 50.35, 9.5, 0.82);

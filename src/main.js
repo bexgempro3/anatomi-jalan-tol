@@ -145,6 +145,14 @@ const assetObjects = {
       halfSlab.rotation.x = side * 0.02;
       halfSlab.receiveShadow = true;
       g.add(halfSlab);
+
+      const line = new THREE.Mesh(
+        new THREE.BoxGeometry(32, 0.01, 0.14),
+        new THREE.MeshStandardMaterial({ color: PALETTE.MARK_WHITE, polygonOffset: true, polygonOffsetFactor: -1 })
+      );
+      line.position.set(-6, CROWN_BASE_Y - 0.02 * 6.45 + 0.008, side * 6.45);
+      line.rotation.x = side * 0.02;
+      g.add(line);
     }
     g.add(s.root);
     g.position.set(6, -CROWN_BASE_Y + 0.02, 0);
@@ -263,12 +271,12 @@ window.renderAsset = function (assetName, view = "three-quarter") {
     },
     cutawayBlock: {
       radius: 20,
-      center: [0, 1.8, 0],
+      center: [-5, 2.0, 2],
       views: {
-        front: { pos: [0, 4.2, 18.5], look: [0, 1.8, 2.0], fov: 44 },
-        "three-quarter": { pos: [14.5, 7.4, 17.5], look: [0, 1.8, 0], fov: 42 },
-        side: { pos: [18.5, 3.2, 7.2], look: [0, 1.7, 2.0], fov: 42 },
-        detail: { pos: [4.2, 2.8, 11.2], look: [0, 1.8, 7.2], fov: 34 },
+        front: { pos: [-5, 4.4, 18.5], look: [-5, 2.1, 3.0], fov: 44 },
+        "three-quarter": { pos: [7.5, 6.8, 17.5], look: [-5, 2.1, 1.5], fov: 42 },
+        side: { pos: [12.5, 3.6, 8.8], look: [-5, 2.0, 2.5], fov: 42 },
+        detail: { pos: [-1.5, 3.1, 12.2], look: [-5.5, 2.0, 7.2], fov: 36 },
       },
     },
     boxGirderUnit: {

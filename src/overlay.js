@@ -125,11 +125,14 @@ export function createOverlayRenderer(canvas, vttCues = []) {
       ctx.textBaseline = "middle";
       const tx = endX + (dx >= 0 ? 7 : -7);
 
-      ctx.shadowColor = "rgba(240, 243, 245, 0.92)";
-      ctx.shadowBlur = 6;
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(244, 245, 246, 0.85)";
+      ctx.shadowColor = "rgba(244, 246, 248, 0.96)";
+      ctx.shadowBlur = 5;
+      ctx.lineWidth = 2.4;
+      ctx.lineJoin = "round";
+      ctx.miterLimit = 2;
+      ctx.strokeStyle = "rgba(246, 247, 248, 0.92)";
       ctx.strokeText(c.label, tx, elbowY);
+      ctx.shadowBlur = 0;
       ctx.fillStyle = PALETTE.TEXT_DARK;
       ctx.fillText(c.label, tx, elbowY);
     }

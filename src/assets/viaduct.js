@@ -29,17 +29,18 @@ function createBoxGirderSegmentGeo(length, { cutawayFront = false } = {}) {
     hole.closePath();
     shape.holes.push(hole);
   } else {
-    // Cutaway half-shell: rear web + bottom soffit + partial top slab, leaving +Z side wide open
+    // Cutaway half-shell: rear web + rear cantilever + bottom soffit, leaving +Z side (sx < -0.6) wide open!
+    // Note: rotateY(+PI/2) maps shape X -> world -Z, so sx > 0 is BACK (-Z) and sx < 0 is FRONT (+Z).
     shape.moveTo(-2.6, 0.0);
     shape.lineTo(2.6, 0.0);
-    shape.lineTo(2.6, 0.28);
-    shape.lineTo(-2.05, 0.28);
-    shape.lineTo(-2.65, 1.66);
-    shape.lineTo(0.8, 1.66);
-    shape.lineTo(0.8, 2.0);
-    shape.lineTo(-5.3, 2.0);
-    shape.lineTo(-5.3, 1.72);
-    shape.lineTo(-3.25, 1.58);
+    shape.lineTo(3.25, 1.58);
+    shape.lineTo(5.3, 1.72);
+    shape.lineTo(5.3, 2.0);
+    shape.lineTo(-0.8, 2.0);
+    shape.lineTo(-0.8, 1.66);
+    shape.lineTo(2.65, 1.66);
+    shape.lineTo(2.05, 0.28);
+    shape.lineTo(-2.6, 0.28);
     shape.closePath();
   }
 
@@ -221,7 +222,7 @@ export function createViaductStage(textures) {
     polygonOffsetFactor: -1,
   });
 
-  function addDeckTopDressing(targetGroup, x0, x1, { cutawayFront = false } = {}) {
+  function addDeckTopDressing(targetGroup, x0, x1, { cutawayFront = false, trimJoint = false } = {}) {
     const l = x1 - x0;
     const midX = (x0 + x1) * 0.5;
     // Asphalt ribbon
@@ -245,9 +246,11 @@ export function createViaductStage(textures) {
       targetGroup.add(frontPar);
     }
 
-    // Center double yellow & edge markings
-    const cLine = new THREE.Mesh(new THREE.BoxGeometry(l - 0.05, 0.01, 0.14), yellowMat);
-    cLine.position.set(midX, deckTopY + 0.078, 0);
+    // Center double yellow markings (keep cleanly clear of finger joint steel plates!)
+    const lineLen = trimJoint ? Math.max(0.5, l - 0.65) : l - 0.05;
+    const lineX = trimJoint ? (x0 < 32 ? midX - 0.25 : midX + 0.25) : midX;
+    const cLine = new THREE.Mesh(new THREE.BoxGeometry(lineLen, 0.01, 0.14), yellowMat);
+    cLine.position.set(lineX, deckTopY + 0.078, 0);
     targetGroup.add(cLine);
   }
 
@@ -292,7 +295,7 @@ export function createViaductStage(textures) {
   slidingSeg.castShadow = true;
   slidingSeg.receiveShadow = true;
   slidingSegGroup.add(slidingSeg);
-  addDeckTopDressing(slidingSegGroup, 27.9, 31.86);
+  addDeckTopDressing(slidingSegGroup, 27.9, 31.86, { trimJoint: true });
   leftDeck.add(slidingSegGroup);
 
   // Internal Parabolic Post-Tensioned Steel Tendon Ducts inside hollow girder (x = 18..31)
@@ -334,7 +337,7 @@ export function createViaductStage(textures) {
     seg.castShadow = true;
     seg.receiveShadow = true;
     rightDeck.add(seg);
-    addDeckTopDressing(rightDeck, sx, sx + 3.98);
+    addDeckTopDressing(rightDeck, sx, sx + 3.98, { trimJoint: i === 0 });
   }
 
   // 4. Macro Steel Finger Expansion Joint at x = 32.0 (attached symmetrically to Left & Right decks!)
@@ -390,6 +393,14 @@ export function createViaductStage(textures) {
     tr.castShadow = true;
     rightDeck.add(tr);
   }
+
+  // Deep dark shadow plate directly under interlocking steel teeth so gap reads sharply
+  const shadowPlate = new THREE.Mesh(
+    new THREE.BoxGeometry(0.65, 0.04, 9.2),
+    new THREE.MeshBasicMaterial({ color: 0x16191e })
+  );
+  shadowPlate.position.set(32.0, deckTopY + 0.004, 0);
+  root.add(shadowPlate);
 
   // Elastomeric under-joint drainage trough fixed centered at x = 32.0
   const trough = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.18, 9.4), elastomerMat);

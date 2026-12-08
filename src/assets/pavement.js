@@ -284,7 +284,7 @@ export function createCutawayStage(textures) {
     return { group: cg, axleOffset: ax, rings };
   });
 
-  // 7. 2% Cross-Slope Drainage: U-Ditch Channels, Curb Grates, Cross-Culvert Pipe & Water Flow
+  // 7. 2% Cross-Slope Drainage: U-Ditch Channels along x: -3.5..+10 (leaving x: -22..-3.5 clear for full strata cutaway!)
   const drainageGroup = new THREE.Group();
   root.add(drainageGroup);
 
@@ -293,28 +293,30 @@ export function createCutawayStage(textures) {
     map: textures.concreteMap,
     roughness: 0.82,
   });
-  // U-ditch placed along front side (z = +7.95, open top at y = 2.16)
-  // Left wall, right wall, bottom slab (cutaway open at x = +10 so water cross-section is visible!)
-  const udBase = new THREE.Mesh(new THREE.BoxGeometry(32.0, 0.14, 1.1), uditchConcMat);
-  udBase.position.set(cx, 1.25, 8.02);
+  const udXMin = -3.5;
+  const udLen = xMax - udXMin; // 13.5m
+  const udCx = (udXMin + xMax) * 0.5;
+
+  const udBase = new THREE.Mesh(new THREE.BoxGeometry(udLen, 0.14, 1.1), uditchConcMat);
+  udBase.position.set(udCx, 1.25, 8.02);
   udBase.receiveShadow = true;
   drainageGroup.add(udBase);
 
   for (const dz of [7.54, 8.50]) {
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(32.0, 0.88, 0.14), uditchConcMat);
-    wall.position.set(cx, 1.72, dz);
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(udLen, 0.88, 0.14), uditchConcMat);
+    wall.position.set(udCx, 1.72, dz);
     wall.castShadow = true;
     wall.receiveShadow = true;
     drainageGroup.add(wall);
   }
 
-  // Cast-iron catch-basin grates + cross culvert pipes
+  // Cast-iron catch-basin grates + cross culvert pipes in drainage zone
   const grateMat = new THREE.MeshStandardMaterial({
     color: 0x3b4046,
     roughness: 0.48,
     metalness: 0.78,
   });
-  for (const gx of [-15, -7, 1, 7.5]) {
+  for (const gx of [-1.5, 3.0, 7.5]) {
     const grateFrame = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 0.56), grateMat);
     grateFrame.position.set(gx, CROWN_BASE_Y + roadCrownDrop(7.15) + 0.008, 7.15);
     grateFrame.rotation.x = 0.02;
@@ -326,7 +328,7 @@ export function createCutawayStage(textures) {
       drainageGroup.add(bar);
     }
 
-    // Short cross-culvert pipe discharging into U-ditch
+    // Cross-culvert pipe discharging into U-ditch
     const pipeGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.65, 16, 1, true);
     pipeGeo.rotateX(Math.PI / 2);
     const pipe = new THREE.Mesh(pipeGeo, uditchConcMat);
@@ -334,30 +336,38 @@ export function createCutawayStage(textures) {
     drainageGroup.add(pipe);
   }
 
-  // Water surfaces (slope sheet film + U-ditch channel water + culvert jets)
+  // Water surfaces (subtle dark wet sheen on road + vivid cerulean U-ditch stream & slope flow ribbons)
+  const wetFilmMat = new THREE.MeshPhysicalMaterial({
+    color: 0x1a3852,
+    roughness: 0.06,
+    metalness: 0.12,
+    clearcoat: 0.95,
+    transparent: true,
+    opacity: 0.0,
+    depthWrite: false,
+  });
   const waterMat = new THREE.MeshPhysicalMaterial({
     color: PALETTE.WATER_BLUE,
     emissive: 0x1a4e73,
-    emissiveIntensity: 0.22,
+    emissiveIntensity: 0.24,
     roughness: 0.08,
     metalness: 0.08,
     clearcoat: 0.9,
-    clearcoatRoughness: 0.08,
     transparent: true,
     opacity: 0.0,
   });
 
-  // Slope water sheet flowing from center crown (z=0.9) down to z=7.35
+  // Subtle translucent wet film over road slope (lets dark asphalt texture shine through!)
   const sheetGeo = new THREE.PlaneGeometry(31.6, 6.4, 24, 8);
   sheetGeo.rotateX(-Math.PI / 2);
-  const sheetMesh = new THREE.Mesh(sheetGeo, waterMat);
-  sheetMesh.position.set(cx, CROWN_BASE_Y + roadCrownDrop(4.15) + 0.02, 4.15);
+  const sheetMesh = new THREE.Mesh(sheetGeo, wetFilmMat);
+  sheetMesh.position.set(cx, CROWN_BASE_Y + roadCrownDrop(4.15) + 0.018, 4.15);
   sheetMesh.rotation.x = 0.02;
   drainageGroup.add(sheetMesh);
 
-  // U-ditch flowing water volume
-  const udWater = new THREE.Mesh(new THREE.BoxGeometry(31.8, 0.48, 0.82), waterMat);
-  udWater.position.set(cx, 1.56, 8.02);
+  // U-ditch flowing water volume (vivid cerulean inside open channel x = -3.5 .. +10)
+  const udWater = new THREE.Mesh(new THREE.BoxGeometry(udLen - 0.1, 0.48, 0.82), waterMat);
+  udWater.position.set(udCx, 1.56, 8.02);
   drainageGroup.add(udWater);
 
   // Flowing water ribbon arrows along 2% cross-slope (instanced droplets/ribbons sliding +Z)
@@ -448,9 +458,10 @@ export function createCutawayStage(textures) {
     dowelMat.emissive.setHex(0xe07a2e);
     dowelMat.emissiveIntensity = dowelHighlight * 0.65;
 
-    // Wet asphalt transition (matte 0.86 -> glistening wet 0.18 + clearcoat 0.82)
-    asphaltMat.roughness = lerp(0.86, 0.22, wetness);
-    asphaltMat.clearcoat = lerp(0.0, 0.82, wetness);
+    // Wet asphalt transition (matte 0.86 -> glistening dark wet 0.14 + clearcoat 0.92)
+    asphaltMat.roughness = lerp(0.86, 0.14, wetness);
+    asphaltMat.clearcoat = lerp(0.0, 0.92, wetness);
+    asphaltMat.color.setHex(0xffffff).lerp(new THREE.Color(0x98a2ac), wetness * 0.55);
 
     // 45-degree load dispersion cones
     loadConeGroup.visible = loadAlpha > 0.01;
@@ -471,8 +482,9 @@ export function createCutawayStage(textures) {
 
     // Drainage water & rain
     const hasWater = waterFlowAlpha > 0.01;
-    waterMat.opacity = waterFlowAlpha * 0.72;
-    flowMat.opacity = waterFlowAlpha * 0.82;
+    wetFilmMat.opacity = waterFlowAlpha * 0.16;
+    waterMat.opacity = waterFlowAlpha * 0.84;
+    flowMat.opacity = waterFlowAlpha * 0.88;
     sheetMesh.visible = hasWater;
     udWater.visible = hasWater;
     flowInst.visible = hasWater;

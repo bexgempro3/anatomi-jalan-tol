@@ -145,31 +145,46 @@ export function createHeroTruck(textures) {
   fair.castShadow = true;
   body.add(fair);
 
-  // Recessed dark windshield & side windows
+  // Recessed dark windshield & side windows (protruding cleanly proud of cab bevel to eliminate Z-fighting)
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0x1d2630,
-    roughness: 0.12,
-    metalness: 0.1,
-    clearcoat: 0.9,
-    clearcoatRoughness: 0.08,
+    color: 0x1a232e,
+    roughness: 0.1,
+    metalness: 0.15,
+    clearcoat: 0.95,
+    clearcoatRoughness: 0.06,
   });
-  const windShield = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.82, 2.02, 2, 0.02), glassMat);
-  windShield.position.set(4.11, 2.48, 0);
+  const windShield = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.78, 1.98, 2, 0.02), glassMat);
+  windShield.position.set(4.18, 2.50, 0);
   windShield.rotation.z = 0.42;
   body.add(windShield);
 
+  // Windshield trim frame & twin wipers
+  for (const wz of [-0.45, 0.45]) {
+    const wiper = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.04), railMat);
+    wiper.position.set(4.28, 2.34, wz);
+    wiper.rotation.z = 0.42;
+    wiper.rotation.x = 0.25;
+    body.add(wiper);
+  }
+
   for (const side of [-1, 1]) {
-    const sideWin = new THREE.Mesh(new RoundedBoxGeometry(0.85, 0.62, 0.08, 2, 0.015), glassMat);
-    sideWin.position.set(3.25, 2.45, side * 1.15);
+    // Cab outer bevel surface is at z = +/- 1.18m; place window cleanly proud at +/- 1.195m
+    const sideWin = new THREE.Mesh(new RoundedBoxGeometry(0.88, 0.62, 0.06, 2, 0.015), glassMat);
+    sideWin.position.set(3.26, 2.46, side * 1.195);
     body.add(sideWin);
 
+    // Door handle detail
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.05, 0.04), railMat);
+    handle.position.set(2.78, 1.85, side * 1.20);
+    body.add(handle);
+
     // Dual exterior mirrors on tubular brackets
-    const mirror = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.42, 0.14, 2, 0.015), railMat);
-    mirror.position.set(4.15, 2.25, side * 1.32);
+    const mirror = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.44, 0.14, 2, 0.015), railMat);
+    mirror.position.set(4.15, 2.28, side * 1.34);
     body.add(mirror);
     const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.25, 8), railMat);
     arm.rotation.x = Math.PI / 2;
-    arm.position.set(4.08, 2.42, side * 1.2);
+    arm.position.set(4.08, 2.42, side * 1.22);
     body.add(arm);
   }
 
@@ -302,16 +317,39 @@ export function createSedan(colorHex = PALETTE.CAR_SILVER) {
   shell.receiveShadow = true;
   body.add(shell);
 
-  // Dark greenhouse window band
+  // Flush-profiled greenhouse windows matching exact fastback roofline (zero roof protrusion)
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0x1b232d,
-    roughness: 0.1,
+    color: 0x1a232e,
+    roughness: 0.08,
     metalness: 0.15,
-    clearcoat: 0.9,
+    clearcoat: 0.95,
   });
-  const cabinGlass = new THREE.Mesh(new RoundedBoxGeometry(2.15, 0.42, 1.56, 2, 0.04), glassMat);
-  cabinGlass.position.set(-0.35, 1.12, 0);
-  body.add(cabinGlass);
+  const glassShape = new THREE.Shape();
+  glassShape.moveTo(0.84, 0.95);
+  glassShape.lineTo(0.24, 1.34);
+  glassShape.lineTo(-0.92, 1.34);
+  glassShape.lineTo(-1.62, 0.97);
+  glassShape.lineTo(-1.55, 0.90);
+  glassShape.lineTo(0.80, 0.90);
+  glassShape.closePath();
+
+  const sideGlassGeo = new THREE.ExtrudeGeometry(glassShape, {
+    depth: 1.84,
+    bevelEnabled: false,
+  });
+  sideGlassGeo.translate(0, 0, -0.92);
+  body.add(new THREE.Mesh(sideGlassGeo, glassMat));
+
+  // Front & rear sloped windshields slightly proud along X
+  const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.56, 1.48), glassMat);
+  frontGlass.position.set(0.60, 1.15, 0);
+  frontGlass.rotation.z = 0.98;
+  body.add(frontGlass);
+
+  const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 1.44), glassMat);
+  rearGlass.position.set(-1.38, 1.15, 0);
+  rearGlass.rotation.z = -1.06;
+  body.add(rearGlass);
 
   // Headlights & taillights
   const hlMat = new THREE.MeshStandardMaterial({

@@ -123,10 +123,11 @@ export function createSafetySystem(textures) {
     railSegments.push({ group: segGroup, x: sx, baseZ: railZ });
   }
 
-  // Far-side guardrail (-Z) static batch for visual completeness
+  // Far-side guardrail (-Z) static batch mirrored cleanly via rotateY(-PI/2)
   const farBeamGeo = new THREE.ExtrudeGeometry(wShape, { depth: len, bevelEnabled: false });
-  farBeamGeo.rotateY(Math.PI / 2);
-  farBeamGeo.translate(xMin, railBaseY + 0.62, -railZ + 0.11);
+  farBeamGeo.rotateY(-Math.PI / 2);
+  farBeamGeo.translate(xMax, railBaseY + 0.62, -railZ + 0.11);
+  farBeamGeo.computeVertexNormals();
   // Mirror profile inward toward road
   const farBeam = new THREE.Mesh(farBeamGeo, steelMat);
   farBeam.castShadow = true;

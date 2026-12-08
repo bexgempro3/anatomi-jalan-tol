@@ -90,7 +90,8 @@ function buildSweptDeck(
     const u0 = (i / steps) * (totalLen / 12);
     const u1 = ((i + 1) / steps) * (totalLen / 12);
     aspUv.push(u0, 0, u0, 1, u1, 0, u1, 1);
-    aspIdx.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+    // Flip winding so normal points UPWARD (+normal): (p0L -> p0R) x (p1L -> p0L) = +right x -tan = +up!
+    aspIdx.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
 
     // Concrete structural girder body below asphalt (tapered bottom soffit)
     b0L.copy(f0.pos).addScaledVector(f0.right, -(hw * 0.72)).addScaledVector(f0.normal, -thickness);
@@ -101,12 +102,12 @@ function buildSweptDeck(
     const avgRight = f0.right.clone().add(f1.right).normalize();
     const avgDown = f0.normal.clone().add(f1.normal).normalize().negate();
 
-    // Bottom soffit
-    pushQuadStrip(concPos, concNorm, concIdx, b0R, b0L, b1R, b1L, avgDown);
-    // Left angled web
-    pushQuadStrip(concPos, concNorm, concIdx, b0L, p0L, b1L, p1L, avgRight.clone().negate());
-    // Right angled web
-    pushQuadStrip(concPos, concNorm, concIdx, p0R, b0R, p1R, b1R, avgRight);
+    // Bottom soffit (outward face -normal)
+    pushQuadStrip(concPos, concNorm, concIdx, b0L, b0R, b1L, b1R, avgDown);
+    // Left angled web (outward face -right)
+    pushQuadStrip(concPos, concNorm, concIdx, p0L, b0L, p1L, b1L, avgRight.clone().negate());
+    // Right angled web (outward face +right)
+    pushQuadStrip(concPos, concNorm, concIdx, b0R, p0R, b1R, p1R, avgRight);
 
     // Raised parapet walls along deck edges
     if (addEdges) {
@@ -123,13 +124,14 @@ function buildSweptDeck(
         const b1I = f1.pos.clone().addScaledVector(f1.right, zIn);
         const b1O = f1.pos.clone().addScaledVector(f1.right, zOut);
 
-        pushQuadStrip(concPos, concNorm, concIdx, t0I, t0O, t1I, t1O, f0.normal);
         if (side > 0) {
-          pushQuadStrip(concPos, concNorm, concIdx, b0I, t0I, b1I, t1I, avgRight.clone().negate());
-          pushQuadStrip(concPos, concNorm, concIdx, t0O, b0O, t1O, b1O, avgRight);
+          pushQuadStrip(concPos, concNorm, concIdx, t0I, t0O, t1I, t1O, f0.normal);
+          pushQuadStrip(concPos, concNorm, concIdx, t0I, b0I, t1I, b1I, avgRight.clone().negate());
+          pushQuadStrip(concPos, concNorm, concIdx, b0O, t0O, b1O, t1O, avgRight);
         } else {
-          pushQuadStrip(concPos, concNorm, concIdx, t0I, b0I, t1I, b1I, avgRight);
-          pushQuadStrip(concPos, concNorm, concIdx, b0O, t0O, b1O, t1O, avgRight.clone().negate());
+          pushQuadStrip(concPos, concNorm, concIdx, t0O, t0I, t1O, t1I, f0.normal);
+          pushQuadStrip(concPos, concNorm, concIdx, b0I, t0I, b1I, t1I, avgRight);
+          pushQuadStrip(concPos, concNorm, concIdx, t0O, b0O, t1O, b1O, avgRight.clone().negate());
         }
       }
     }
@@ -323,14 +325,15 @@ export function createInterchangeStage(textures) {
       const hitsL2 = Math.abs(p.x - cx) < 6.8;
       if (hitsL1 || hitsL2) continue;
 
-      const h = p.y - deckThickness + 0.15;
+      const h = p.y - deckThickness - 0.16;
+      if (h < 1.2) continue;
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.78, h, 10), pierCapMat);
       col.position.set(p.x, h * 0.5, p.z);
       col.castShadow = true;
       col.receiveShadow = true;
       root.add(col);
 
-      const cap = new THREE.Mesh(new RoundedBoxGeometry(2.6, 0.65, 2.6, 2, 0.05), pierCapMat);
+      const cap = new THREE.Mesh(new RoundedBoxGeometry(2.4, 0.55, 2.4, 2, 0.05), pierCapMat);
       cap.position.set(p.x, h - 0.15, p.z);
       cap.castShadow = true;
       root.add(cap);
@@ -403,25 +406,25 @@ export function createInterchangeStage(textures) {
   crownInst.instanceMatrix.needsUpdate = true;
   root.add(trunkInst, crownInst);
 
-  // 6. Multi-Level Interchange Fleet (12 continuous vehicles riding banked curves!)
+  // 6. Multi-Level Interchange Fleet (14 continuous vehicles with IDENTICAL speed per curve so none collide!)
   const fleet = [
-    { curve: curves.lvl3FlyoverA, mesh: createHeroTruck(textures), speed: 0.048, u0: 0.18, bank: 0.12 },
-    { curve: curves.lvl3FlyoverA, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.062, u0: 0.48, bank: 0.12 },
-    { curve: curves.lvl3FlyoverA, mesh: createBus(), speed: 0.045, u0: 0.76, bank: 0.12 },
+    { curve: curves.lvl3FlyoverA, mesh: createHeroTruck(textures), speed: 0.048, u0: 0.14, bank: 0.12 },
+    { curve: curves.lvl3FlyoverA, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.048, u0: 0.48, bank: 0.12 },
+    { curve: curves.lvl3FlyoverA, mesh: createBus(), speed: 0.048, u0: 0.80, bank: 0.12 },
 
-    { curve: curves.lvl3FlyoverB, mesh: createSedan(PALETTE.CAR_BLUE), speed: 0.058, u0: 0.14, bank: 0.115 },
-    { curve: curves.lvl3FlyoverB, mesh: createBus(), speed: 0.048, u0: 0.48, bank: 0.115 },
-    { curve: curves.lvl3FlyoverB, mesh: createSedan(PALETTE.CAR_SLATE), speed: 0.062, u0: 0.80, bank: 0.115 },
+    { curve: curves.lvl3FlyoverB, mesh: createSedan(PALETTE.CAR_BLUE), speed: 0.054, u0: 0.12, bank: 0.115 },
+    { curve: curves.lvl3FlyoverB, mesh: createBus(), speed: 0.054, u0: 0.45, bank: 0.115 },
+    { curve: curves.lvl3FlyoverB, mesh: createSedan(PALETTE.CAR_SLATE), speed: 0.054, u0: 0.78, bank: 0.115 },
 
-    { curve: curves.lvl2North, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.082, u0: 0.12, bank: 0 },
-    { curve: curves.lvl2North, mesh: createHeroTruck(textures), speed: 0.068, u0: 0.56, bank: 0 },
-    { curve: curves.lvl2South, mesh: createBus(), speed: 0.072, u0: 0.25, bank: 0 },
-    { curve: curves.lvl2South, mesh: createSedan(PALETTE.CAR_BLUE), speed: 0.085, u0: 0.72, bank: 0 },
+    { curve: curves.lvl2North, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.072, u0: 0.15, bank: 0 },
+    { curve: curves.lvl2North, mesh: createHeroTruck(textures), speed: 0.072, u0: 0.62, bank: 0 },
+    { curve: curves.lvl2South, mesh: createBus(), speed: 0.072, u0: 0.24, bank: 0 },
+    { curve: curves.lvl2South, mesh: createSedan(PALETTE.CAR_BLUE), speed: 0.072, u0: 0.72, bank: 0 },
 
-    { curve: curves.lvl1East, mesh: createSedan(PALETTE.CAR_SLATE), speed: 0.092, u0: 0.16, bank: 0 },
-    { curve: curves.lvl1East, mesh: createHeroTruck(textures), speed: 0.075, u0: 0.64, bank: 0 },
-    { curve: curves.lvl1West, mesh: createBus(), speed: 0.078, u0: 0.30, bank: 0 },
-    { curve: curves.lvl1West, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.095, u0: 0.78, bank: 0 },
+    { curve: curves.lvl1East, mesh: createSedan(PALETTE.CAR_SLATE), speed: 0.080, u0: 0.18, bank: 0 },
+    { curve: curves.lvl1East, mesh: createHeroTruck(textures), speed: 0.080, u0: 0.65, bank: 0 },
+    { curve: curves.lvl1West, mesh: createBus(), speed: 0.080, u0: 0.25, bank: 0 },
+    { curve: curves.lvl1West, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.080, u0: 0.76, bank: 0 },
   ];
   for (const f of fleet) {
     f.len = f.curve.getLength();
