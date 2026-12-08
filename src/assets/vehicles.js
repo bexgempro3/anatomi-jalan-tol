@@ -334,10 +334,10 @@ export function createSedan(colorHex = PALETTE.CAR_SILVER) {
   glassShape.closePath();
 
   const sideGlassGeo = new THREE.ExtrudeGeometry(glassShape, {
-    depth: 1.84,
+    depth: 1.90,
     bevelEnabled: false,
   });
-  sideGlassGeo.translate(0, 0, -0.92);
+  sideGlassGeo.translate(0, 0, -0.95);
   body.add(new THREE.Mesh(sideGlassGeo, glassMat));
 
   // Front & rear sloped windshields slightly proud along X

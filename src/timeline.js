@@ -408,11 +408,11 @@ export function evaluateTimeline(t) {
       tendonPulse = smoothstep(54.5, 55.3, t) * (0.65 + 0.35 * Math.sin((t - 54.8) * 6.5));
     }
 
-    // Hero truck drives overhead on viaduct deck (54.2 .. 58.85s)
+    // Hero truck drives overhead on intact rear viaduct lane (z = -1.75m, solidly supported!)
     if (t >= 53.8) {
       bTruck.visible = true;
       bTruck.x = lerp(11.0, 38.0, invLerp(53.8, 58.85, t));
-      bTruck.z = 2.1;
+      bTruck.z = -1.75;
       bTruck.dist = 160 + bTruck.x;
       bearingSquash = Math.exp(-Math.pow((bTruck.x - 24) / 8, 2)) * 0.65;
     }

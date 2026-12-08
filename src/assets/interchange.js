@@ -306,13 +306,16 @@ export function createInterchangeStage(textures) {
     steps: 56, width: 5.2, thickness: 1.05, maxBankRad: 0, aspMat, concMat, markMat, addEdges: true,
   });
   const d3A = buildSweptDeck(curves.lvl3FlyoverA, {
-    steps: 80, width: 5.8, thickness: 1.15, maxBankRad: 0.12, aspMat, concMat, markMat, addEdges: true,
+    steps: 80, width: 5.8, thickness: 1.15, maxBankRad: 0.125, aspMat, concMat, markMat, addEdges: true,
   });
-  const d3B = buildSweptDeck(curves.lvl3FlyoverB, {
-    steps: 76, width: 5.4, thickness: 1.1, maxBankRad: 0.115, aspMat, concMat, markMat, addEdges: true,
+  const dSlipNE = buildSweptDeck(curves.slipNE, {
+    steps: 36, width: 5.0, thickness: 0.55, maxBankRad: 0.08, aspMat, concMat, markMat, addEdges: true,
+  });
+  const dSlipSE = buildSweptDeck(curves.slipSE, {
+    steps: 36, width: 5.0, thickness: 0.55, maxBankRad: 0.08, aspMat, concMat, markMat, addEdges: true,
   });
 
-  root.add(d1E.group, d1W.group, d2N.group, d2S.group, d3A.group, d3B.group);
+  root.add(d1E.group, d1W.group, d2N.group, d2S.group, d3A.group, dSlipNE.group, dSlipSE.group);
 
   // 3. Support Piers placed strictly outside lower-deck clearances so zero pier ever pierces a lower road!
   const pierCapMat = concMat;
@@ -339,10 +342,9 @@ export function createInterchangeStage(textures) {
       root.add(cap);
     }
   }
-  addSafePiers(curves.lvl2North, [0.22, 0.34, 0.66, 0.78], 1.05);
-  addSafePiers(curves.lvl2South, [0.22, 0.34, 0.66, 0.78], 1.05);
-  addSafePiers(curves.lvl3FlyoverA, [0.22, 0.36, 0.52, 0.68, 0.84], 1.15);
-  addSafePiers(curves.lvl3FlyoverB, [0.22, 0.38, 0.56, 0.74], 1.1);
+  addSafePiers(curves.lvl2North, [0.24, 0.36, 0.64, 0.76], 1.05);
+  addSafePiers(curves.lvl2South, [0.24, 0.36, 0.64, 0.76], 1.05);
+  addSafePiers(curves.lvl3FlyoverA, [0.22, 0.42, 0.58, 0.80], 1.15);
 
   // 4. Indonesian Highway Gantry Portals over Level 1 approach & Level 2
   const gantry1 = createGantryPortal(textures, {
@@ -408,13 +410,14 @@ export function createInterchangeStage(textures) {
 
   // 6. Multi-Level Interchange Fleet (14 continuous vehicles with IDENTICAL speed per curve so none collide!)
   const fleet = [
-    { curve: curves.lvl3FlyoverA, mesh: createHeroTruck(textures), speed: 0.048, u0: 0.14, bank: 0.12 },
-    { curve: curves.lvl3FlyoverA, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.048, u0: 0.48, bank: 0.12 },
-    { curve: curves.lvl3FlyoverA, mesh: createBus(), speed: 0.048, u0: 0.80, bank: 0.12 },
+    { curve: curves.lvl3FlyoverA, mesh: createHeroTruck(textures), speed: 0.048, u0: 0.14, bank: 0.125 },
+    { curve: curves.lvl3FlyoverA, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.048, u0: 0.48, bank: 0.125 },
+    { curve: curves.lvl3FlyoverA, mesh: createBus(), speed: 0.048, u0: 0.80, bank: 0.125 },
 
-    { curve: curves.lvl3FlyoverB, mesh: createSedan(PALETTE.CAR_BLUE), speed: 0.054, u0: 0.12, bank: 0.115 },
-    { curve: curves.lvl3FlyoverB, mesh: createBus(), speed: 0.054, u0: 0.45, bank: 0.115 },
-    { curve: curves.lvl3FlyoverB, mesh: createSedan(PALETTE.CAR_SLATE), speed: 0.054, u0: 0.78, bank: 0.115 },
+    { curve: curves.slipNE, mesh: createSedan(PALETTE.CAR_BLUE), speed: 0.075, u0: 0.22, bank: 0.08 },
+    { curve: curves.slipNE, mesh: createBus(), speed: 0.075, u0: 0.72, bank: 0.08 },
+    { curve: curves.slipSE, mesh: createSedan(PALETTE.CAR_SLATE), speed: 0.075, u0: 0.28, bank: 0.08 },
+    { curve: curves.slipSE, mesh: createHeroTruck(textures), speed: 0.075, u0: 0.78, bank: 0.08 },
 
     { curve: curves.lvl2North, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.072, u0: 0.15, bank: 0 },
     { curve: curves.lvl2North, mesh: createHeroTruck(textures), speed: 0.072, u0: 0.62, bank: 0 },
@@ -424,7 +427,6 @@ export function createInterchangeStage(textures) {
     { curve: curves.lvl1East, mesh: createSedan(PALETTE.CAR_SLATE), speed: 0.080, u0: 0.18, bank: 0 },
     { curve: curves.lvl1East, mesh: createHeroTruck(textures), speed: 0.080, u0: 0.65, bank: 0 },
     { curve: curves.lvl1West, mesh: createBus(), speed: 0.080, u0: 0.25, bank: 0 },
-    { curve: curves.lvl1West, mesh: createSedan(PALETTE.CAR_SILVER), speed: 0.080, u0: 0.76, bank: 0 },
   ];
   for (const f of fleet) {
     f.len = f.curve.getLength();

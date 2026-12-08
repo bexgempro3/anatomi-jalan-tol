@@ -99,17 +99,17 @@ export function createCutawayStage(textures) {
   soilMesh.receiveShadow = true;
   soilGroup.add(soilMesh);
 
-  // Front Cutaway Soil/Plinth Curtain (conceals cross-section during S1 hook, slides down cleanly)
+  // Front Cutaway Soil/Plinth Curtain (conceals pure cutaway cross-section x: -22..-3.5 during S1, flush with U-ditch outer face)
   const frontCurtain = new THREE.Group();
   const curtainMesh = new THREE.Mesh(
-    new RoundedBoxGeometry(32.2, 2.28, 0.65, 2, 0.04),
+    new RoundedBoxGeometry(18.6, 2.26, 1.12, 2, 0.04),
     new THREE.MeshStandardMaterial({
       color: PALETTE.PLINTH_TRIM,
       map: textures.travertineMap,
       roughness: 0.72,
     })
   );
-  curtainMesh.position.set(cx, 1.14, halfW + 0.34);
+  curtainMesh.position.set(-12.75, 1.13, halfW + 0.62);
   curtainMesh.castShadow = true;
   curtainMesh.receiveShadow = true;
   frontCurtain.add(curtainMesh);
@@ -301,6 +301,13 @@ export function createCutawayStage(textures) {
   udBase.position.set(udCx, 1.25, 8.02);
   udBase.receiveShadow = true;
   drainageGroup.add(udBase);
+
+  // Solid architectural support plinth directly beneath the U-ditch so it never overhangs in mid-air
+  const udPlinth = new THREE.Mesh(new THREE.BoxGeometry(udLen, 1.20, 1.16), plinthMat);
+  udPlinth.position.set(udCx, 0.60, 8.02);
+  udPlinth.castShadow = true;
+  udPlinth.receiveShadow = true;
+  drainageGroup.add(udPlinth);
 
   for (const dz of [7.54, 8.50]) {
     const wall = new THREE.Mesh(new THREE.BoxGeometry(udLen, 0.88, 0.14), uditchConcMat);

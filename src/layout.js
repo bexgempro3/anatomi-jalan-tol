@@ -74,14 +74,14 @@ export function createInterchangeCurves() {
     0.25
   );
 
-  // Level 2 (elevated north-south overpass crossing over Level 1 at y = 7.45m)
+  // Level 2 (elevated north-south overpass crossing over Level 1 at y = 7.60m -> 4.25m clear headroom)
   const lvl2North = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(cx - 2.8, 3.0, 34),
-      new THREE.Vector3(cx - 2.8, 5.8, 18),
-      new THREE.Vector3(cx - 2.8, 7.45, 0),
-      new THREE.Vector3(cx - 2.8, 5.8, -18),
-      new THREE.Vector3(cx - 2.8, 3.0, -34),
+      new THREE.Vector3(cx - 2.8, 2.35, 34),
+      new THREE.Vector3(cx - 2.8, 4.55, 20),
+      new THREE.Vector3(cx - 2.8, 7.60, 0),
+      new THREE.Vector3(cx - 2.8, 4.55, -20),
+      new THREE.Vector3(cx - 2.8, 2.35, -34),
     ],
     false,
     "catmullrom",
@@ -90,46 +90,52 @@ export function createInterchangeCurves() {
 
   const lvl2South = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(cx + 2.8, 3.0, -34),
-      new THREE.Vector3(cx + 2.8, 5.8, -18),
-      new THREE.Vector3(cx + 2.8, 7.45, 0),
-      new THREE.Vector3(cx + 2.8, 5.8, 18),
-      new THREE.Vector3(cx + 2.8, 3.0, 34),
+      new THREE.Vector3(cx + 2.8, 2.35, -34),
+      new THREE.Vector3(cx + 2.8, 4.55, -20),
+      new THREE.Vector3(cx + 2.8, 7.60, 0),
+      new THREE.Vector3(cx + 2.8, 4.55, 20),
+      new THREE.Vector3(cx + 2.8, 2.35, 34),
     ],
     false,
     "catmullrom",
     0.3
   );
 
-  // Level 3 (sweeping directional superelevated spiral flyover ramp, peaking at y = 12.1m)
-  // Leaves Level 1 eastbound on the south side, climbs smoothly in a wide sweeping curve over Level 2,
-  // and merges northwards cleanly without clipping any deck.
+  // Level 3 (sweeping directional superelevated spiral flyover ramp, peaking at y = 12.6m)
+  // Crosses over lvl2South at z=+21.5 (y=11.4 vs 4.3 -> 5.95m clearance) & lvl2North at z=-21.5 (y=10.8 vs 4.3)
   const lvl3FlyoverA = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(cx - 32, CROWN_BASE_Y, 6.2),
-      new THREE.Vector3(cx - 16, 4.4, 15.5),
-      new THREE.Vector3(cx + 4, 8.6, 20.5),
-      new THREE.Vector3(cx + 21, 12.1, 10.5),
-      new THREE.Vector3(cx + 21, 11.7, -9.5),
-      new THREE.Vector3(cx + 6.5, 8.8, -22.5),
-      new THREE.Vector3(cx - 7.5, 5.4, -27.5),
-      new THREE.Vector3(cx - 10.5, 3.1, -35.0),
+      new THREE.Vector3(cx - 32, CROWN_BASE_Y, 6.4),
+      new THREE.Vector3(cx - 14, 6.2, 18.5),
+      new THREE.Vector3(cx + 3.0, 11.4, 21.5),
+      new THREE.Vector3(cx + 22.0, 12.6, 9.5),
+      new THREE.Vector3(cx + 22.0, 12.3, -9.5),
+      new THREE.Vector3(cx + 3.5, 10.8, -21.5),
+      new THREE.Vector3(cx - 11.5, 5.6, -25.5),
+      new THREE.Vector3(cx - 11.5, 2.35, -34.5),
     ],
     false,
     "catmullrom",
     0.45
   );
 
-  // Counter directional semi-directional ramp on opposite quadrant (Level 2.5 at y = 9.8m)
-  const lvl3FlyoverB = new THREE.CatmullRomCurve3(
+  // Clean outer low-elevation directional slip ramps (NE and SE quadrants, zero crossing conflicts)
+  const slipNE = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(cx + 32, CROWN_BASE_Y, -6.2),
-      new THREE.Vector3(cx + 16, 4.5, -15.2),
-      new THREE.Vector3(cx - 6, 8.2, -19.2),
-      new THREE.Vector3(cx - 21.5, 9.8, -8.0),
-      new THREE.Vector3(cx - 21.0, 9.1, 11.5),
-      new THREE.Vector3(cx - 9.0, 5.8, 25.0),
-      new THREE.Vector3(cx + 8.5, 3.2, 34.5),
+      new THREE.Vector3(cx + 32, CROWN_BASE_Y, -6.4),
+      new THREE.Vector3(cx + 16, 2.85, -16.0),
+      new THREE.Vector3(cx + 10, 2.35, -34.5),
+    ],
+    false,
+    "catmullrom",
+    0.45
+  );
+
+  const slipSE = new THREE.CatmullRomCurve3(
+    [
+      new THREE.Vector3(cx + 10, 2.35, 34.5),
+      new THREE.Vector3(cx + 16, 2.85, 16.0),
+      new THREE.Vector3(cx + 32, CROWN_BASE_Y, 6.4),
     ],
     false,
     "catmullrom",
@@ -142,7 +148,8 @@ export function createInterchangeCurves() {
     lvl2North,
     lvl2South,
     lvl3FlyoverA,
-    lvl3FlyoverB,
+    slipNE,
+    slipSE,
   };
 }
 
