@@ -1,0 +1,73 @@
+name: Cinecode QA & Look-Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "lookdev | qa | styleref"
+        required: true
+        default: "lookdev"
+
+jobs:
+  run-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node dependencies & Playwright Chromium
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+
+      - name: Run Look-Dev & Asset QA
+        if: ${{ inputs.mode == 'lookdev' }}
+        run: |
+          node tools/still.mjs . --plan out/lookdev/plan.json --angle swangle
+
+      - name: Build Hybrid Audio & Run Full Contact-Sheet QA
+        if: ${{ inputs.mode == 'qa' }}
+        run: |
+          pip install --quiet numpy scipy soundfile
+          node tools/sfx.mjs get "highway traffic" --max-dur 25 --min-dur 3 --trim 0:18 --out assets/sfx/highway_amb.wav || true
+          node tools/sfx.mjs get "rain pavement" --max-dur 25 --min-dur 3 --trim 0:14 --out assets/sfx/rain_amb.wav || true
+          node tools/sfx.mjs get "truck pass" --max-dur 12 --min-dur 0.8 --out assets/sfx/truck_pass.wav || true
+          node tools/sfx.mjs get "water drain" --max-dur 15 --min-dur 1 --trim 0:8 --out assets/sfx/water_flow.wav || true
+          node tools/events.mjs . --out audio/events.json --angle swangle
+          python3 audio/mix.py
+          node tools/still.mjs . --plan out/qa/plan.json --angle swangle
+
+      - name: Render 2x2 Style Reference
+        if: ${{ inputs.mode == 'styleref' }}
+        run: |
+          node tools/still.mjs . 78.0 66.1 56.0 14.2 --size 1280x720 --scale 0.75 --sheet style-ref.jpg --angle swangle
+
+      - name: Upload Look-Dev Artifacts
+        if: ${{ inputs.mode == 'lookdev' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lookdev-output
+          path: out/lookdev/
+          retention-days: 1
+
+      - name: Upload QA Sheets & Audio Mix Log
+        if: ${{ inputs.mode == 'qa' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-output
+          path: |
+            out/qa/
+            audio/events.json
+            audio/mix.wav
+          retention-days: 1
+
+      - name: Upload style-ref.jpg
+        if: ${{ inputs.mode == 'styleref' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: style-ref
+          path: style-ref.jpg
+          retention-days: 1

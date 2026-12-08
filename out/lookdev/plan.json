@@ -1,0 +1,34 @@
+{
+  "size": "1280x720",
+  "quality": 92,
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [1.8, 14.2, 27.5, 42.1, 56.0, 66.1, 76.5]
+  },
+  "assets": [
+    {
+      "asset": "heroTruck",
+      "sheet": "out/lookdev/assets-heroTruck.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "cutawayBlock",
+      "sheet": "out/lookdev/assets-cutawayBlock.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "boxGirderUnit",
+      "sheet": "out/lookdev/assets-boxGirderUnit.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "safetyBarrier",
+      "sheet": "out/lookdev/assets-safetyBarrier.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+name: Cinecode Parallel 16-Chunk Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: "Frame rate"
+        default: "24"
+      chunks:
+        description: "Parallel chunk count (max 16)"
+        default: "16"
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      fps: ${{ steps.plan.outputs.fps }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies & Chromium
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+          pip install --quiet numpy scipy soundfile
+
+      - name: Fetch CC0 SFX, Export Events & Mix 3-Stem Audio
+        run: |
+          node tools/sfx.mjs get "highway traffic" --max-dur 25 --min-dur 3 --trim 0:18 --out assets/sfx/highway_amb.wav || true
+          node tools/sfx.mjs get "rain pavement" --max-dur 25 --min-dur 3 --trim 0:14 --out assets/sfx/rain_amb.wav || true
+          node tools/sfx.mjs get "truck pass" --max-dur 12 --min-dur 0.8 --out assets/sfx/truck_pass.wav || true
+          node tools/sfx.mjs get "water drain" --max-dur 15 --min-dur 1 --trim 0:8 --out assets/sfx/water_flow.wav || true
+          node tools/events.mjs . --out audio/events.json --angle swangle
+          python3 audio/mix.py
+
+      - name: Plan 16-Chunk Render Matrix
+        id: plan
+        run: |
+          node -e '
+            const fs = require("fs");
+            const ev = JSON.parse(fs.readFileSync("audio/events.json", "utf8"));
+            const fps = Number("${{ inputs.fps }}") || 24;
+            const nChunks = Math.min(16, Math.max(1, Number("${{ inputs.chunks }}") || 16));
+            const total = Math.max(1, Math.ceil(ev.dur * fps));
+            const per = Math.ceil(total / nChunks);
+            const include = [];
+            for (let i = 0; i < nChunks; i++) {
+              const s = i * per;
+              const e = Math.min(total, s + per);
+              if (s < e) include.push({ idx: String(i).padStart(2, "0"), start: s, end: e });
+            }
+            const out = process.env.GITHUB_OUTPUT;
+            fs.appendFileSync(out, "matrix=" + JSON.stringify({ include }) + "\n");
+            fs.appendFileSync(out, "total_frames=" + total + "\n");
+            fs.appendFileSync(out, "fps=" + fps + "\n");
+            console.log(`Planned ${total} frames @ ${fps}fps across ${include.length} chunks`);
+          '
+
+      - name: Upload Audio Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-bundle
+          path: |
+            audio/mix.wav
+            audio/events.json
+          retention-days: 1
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJson(needs.bundle.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies & Chromium
+        run: |
+          npm install
+          npx playwright-core install chromium-headless-shell
+
+      - name: Render Chunk ${{ matrix.idx }} (${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          node tools/render-chunk.mjs . \
+            --start-frame ${{ matrix.start }} \
+            --end-frame ${{ matrix.end }} \
+            --fps ${{ needs.bundle.outputs.fps }} \
+            --size 1280x720 \
+            --crf 22 \
+            --preset fast \
+            --angle swangle \
+            --out out/chunks/chunk_${{ matrix.idx }}.mp4
+
+      - name: Upload Chunk ${{ matrix.idx }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.idx }}
+          path: out/chunks/chunk_${{ matrix.idx }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: [bundle, render]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Audio & All Rendered Chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: work
+
+      - name: Concatenate Chunks & Two-Pass Loudnorm (-14 LUFS) Mux
+        run: |
+          mkdir -p out
+          ls -1 work/chunk-*/chunk_*.mp4 | sort | sed "s/^/file '/;s/$/'/" > work/segs.txt
+          cat work/segs.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i work/segs.txt -c copy -movflags +faststart work/video.mp4
+
+          AUDIO_FILE="work/audio-bundle/mix.wav"
+          LN_JSON=$(ffmpeg -hide_banner -i "$AUDIO_FILE" -af "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json" -f null - 2>&1 | awk '/\{/,/\}/')
+          echo "$LN_JSON"
+          AF_ARGS=$(node -e '
+            const m = JSON.parse(process.argv[1]);
+            console.log(`loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset},aformat=sample_rates=48000:channel_layouts=stereo,apad`);
+          ' "$LN_JSON")
+
+          ffmpeg -y -loglevel error \
+            -i work/video.mp4 \
+            -i "$AUDIO_FILE" \
+            -map 0:v:0 -map 1:a:0 \
+            -c:v copy \
+            -af "$AF_ARGS" \
+            -c:a aac -b:a 128k -ar 48000 -ac 2 \
+            -shortest -movflags +faststart out/film.mp4
+
+      - name: Verify Streams, Black Frames & Loudness
+        run: |
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels \
+            -of json out/film.mp4
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" \
+            -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 \
+            | grep -E "black_start|max_volume|mean_volume|I:|Peak:|Threshold:" || true
+
+      - name: Upload Final Film
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: out/film.mp4
+          retention-days: 1

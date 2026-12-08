@@ -1,0 +1,30 @@
+{
+  "voice": "Charon",
+  "defaultStyle": "calm informative documentary",
+  "scenes": [
+    {
+      "text": "Ribuan ton kendaraan melesat setiap hari di atas jalan tol. Permukaannya tampak sederhana, padahal di bawah aspal bekerja sistem teknik berlapis."
+    },
+    {
+      "text": "Di dasar terbawah, tanah dipadatkan agar tidak amblas. Di atasnya tersusun batu pecah, pelat beton dengan batang dowel, dan lapisan aspal. Saat gandar truk melintas, tekanan berat disebar melebar membentuk kerucut."
+    },
+    {
+      "text": "Saat hujan turun, badan jalan ternyata tidak rata. Kemiringan dua persen mengalirkan air ke saluran tepi, menjaga ban tetap menggigit aspal tanpa selip."
+    },
+    {
+      "text": "Di sisi lajur, marka gerigi memperingatkan roda yang melebar. Lengkung median beton mengembalikan arah ban, sementara baja guardrail melentur meredam benturan."
+    },
+    {
+      "text": "Saat melayang di atas kota, beban bertumpu pada tiang pier. Segmen box girder berongga dirangkai berurutan, lalu ditarik kabel baja prategang di dalamnya agar bentang tetap kaku."
+    },
+    {
+      "text": "Beton dan baja juga memuai di terik siang, lalu menyusut saat dingin. Celah sambungan bergigi memberi ruang gerak <short pause> dan itulah asal bunyi ketukan ritmis di bawah roda."
+    },
+    {
+      "text": "Semua rekayasa ini bertemu di simpang susun bertingkat. Tikungan ramp dimiringkan untuk mengimbangi gaya dorong, sehingga arus dari berbagai arah mengalir mulus tanpa lampu merah."
+    },
+    {
+      "text": "Rekayasa senyap di bawah setiap putaran roda, menjaga jarak ribuan kilometer tetap terhubung."
+    }
+  ]
+}

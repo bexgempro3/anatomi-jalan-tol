@@ -1,0 +1,12 @@
+node_modules/
+out/*
+!out/lookdev/
+out/lookdev/*
+!out/lookdev/plan.json
+!out/qa/
+out/qa/*
+!out/qa/plan.json
+.sfx-cache/
+audio/.tts-cache.json
+audio/.groq-cache.json
+*.log

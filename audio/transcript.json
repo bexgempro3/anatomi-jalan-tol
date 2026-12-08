@@ -1,0 +1,1573 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 87.779999744,
+  "text": " Ribuan ton kendaraan melesat setiap hari di atas jalan tol. Di dasar terbawah, tanah dipadatkan agar tidak amblas. Di atasnya tersusun batu pecah, pelat beton dengan batang dowel, dan lapisan aspal. Saat gandar truk melintas, tekanan berat disebar melebar membentuk kerucut. Saat hujan turun, badan jalan ternyata tidak rata. Kemiringan 2% mengalirkan air ke saluran tepi, menjaga ban tetap menggigit aspal tanpa selip Di sisi lajur, marka gerigi memperingatkan roda yang melebar Lengkung median beton mengembalikan arah ban Sementara baja guardrail melentur merdam benturan Saat melayang di atas kota, beban bertumpu pada tiang pir Segmen box girder berongga dirangkai berurutan lalu ditarik kabel baja prategang di dalamnya agar bentang tetap kaku. Beton dan baja juga memuai di terik siang, lalu menyusut saat dingin. Celah sambungan bergigi memberi ruang gerak. Dan itulah asal bunyi ketukan ritmis di bawah roda. Semua rekayasa ini bertemu di simpang susun bertingkat. Tikungan remp dimiringkan untuk mengimbangi gaya dorong sehingga arus dari berbagai arah mengalir mulus tanpa lampu merah. Rekayasa senyap di bawah setiap putaran roda, menjaga jarak ribuan kilometer tetap terhubung",
+  "words": [
+    {
+      "word": "Ribuan",
+      "start": 0,
+      "end": 0.42
+    },
+    {
+      "word": "ton",
+      "start": 0.42,
+      "end": 0.7
+    },
+    {
+      "word": "kendaraan",
+      "start": 0.7,
+      "end": 1.38
+    },
+    {
+      "word": "melesat",
+      "start": 1.38,
+      "end": 1.88
+    },
+    {
+      "word": "setiap",
+      "start": 1.88,
+      "end": 2.26
+    },
+    {
+      "word": "hari",
+      "start": 2.26,
+      "end": 2.56
+    },
+    {
+      "word": "di",
+      "start": 2.56,
+      "end": 2.84
+    },
+    {
+      "word": "atas",
+      "start": 2.84,
+      "end": 3.04
+    },
+    {
+      "word": "jalan",
+      "start": 3.04,
+      "end": 3.36
+    },
+    {
+      "word": "tol.",
+      "start": 3.36,
+      "end": 4.18
+    },
+    {
+      "word": "Di",
+      "start": 4.9,
+      "end": 5.06
+    },
+    {
+      "word": "dasar",
+      "start": 5.06,
+      "end": 5.38
+    },
+    {
+      "word": "terbawah,",
+      "start": 5.38,
+      "end": 6.78
+    },
+    {
+      "word": "tanah",
+      "start": 6.78,
+      "end": 7
+    },
+    {
+      "word": "dipadatkan",
+      "start": 7,
+      "end": 7.76
+    },
+    {
+      "word": "agar",
+      "start": 7.76,
+      "end": 8.18
+    },
+    {
+      "word": "tidak",
+      "start": 8.18,
+      "end": 8.42
+    },
+    {
+      "word": "amblas.",
+      "start": 8.42,
+      "end": 9.32
+    },
+    {
+      "word": "Di",
+      "start": 9.74,
+      "end": 9.9
+    },
+    {
+      "word": "atasnya",
+      "start": 9.9,
+      "end": 10.24
+    },
+    {
+      "word": "tersusun",
+      "start": 10.24,
+      "end": 10.7
+    },
+    {
+      "word": "batu",
+      "start": 10.7,
+      "end": 10.94
+    },
+    {
+      "word": "pecah,",
+      "start": 10.94,
+      "end": 12.02
+    },
+    {
+      "word": "pelat",
+      "start": 12.02,
+      "end": 12.26
+    },
+    {
+      "word": "beton",
+      "start": 12.26,
+      "end": 12.56
+    },
+    {
+      "word": "dengan",
+      "start": 12.56,
+      "end": 12.8
+    },
+    {
+      "word": "batang",
+      "start": 12.8,
+      "end": 13.14
+    },
+    {
+      "word": "dowel,",
+      "start": 13.14,
+      "end": 14.1
+    },
+    {
+      "word": "dan",
+      "start": 14.1,
+      "end": 14.24
+    },
+    {
+      "word": "lapisan",
+      "start": 14.24,
+      "end": 14.7
+    },
+    {
+      "word": "aspal.",
+      "start": 14.7,
+      "end": 15.58
+    },
+    {
+      "word": "Saat",
+      "start": 16.2,
+      "end": 16.44
+    },
+    {
+      "word": "gandar",
+      "start": 16.44,
+      "end": 16.84
+    },
+    {
+      "word": "truk",
+      "start": 16.84,
+      "end": 17.02
+    },
+    {
+      "word": "melintas,",
+      "start": 17.02,
+      "end": 18.3
+    },
+    {
+      "word": "tekanan",
+      "start": 18.3,
+      "end": 18.6
+    },
+    {
+      "word": "berat",
+      "start": 18.6,
+      "end": 18.96
+    },
+    {
+      "word": "disebar",
+      "start": 18.96,
+      "end": 19.36
+    },
+    {
+      "word": "melebar",
+      "start": 19.36,
+      "end": 19.86
+    },
+    {
+      "word": "membentuk",
+      "start": 19.86,
+      "end": 20.38
+    },
+    {
+      "word": "kerucut.",
+      "start": 20.38,
+      "end": 20.78
+    },
+    {
+      "word": "Saat",
+      "start": 22.06,
+      "end": 22.28
+    },
+    {
+      "word": "hujan",
+      "start": 22.28,
+      "end": 22.56
+    },
+    {
+      "word": "turun,",
+      "start": 22.56,
+      "end": 23.6
+    },
+    {
+      "word": "badan",
+      "start": 23.6,
+      "end": 23.84
+    },
+    {
+      "word": "jalan",
+      "start": 23.84,
+      "end": 24.1
+    },
+    {
+      "word": "ternyata",
+      "start": 24.1,
+      "end": 24.5
+    },
+    {
+      "word": "tidak",
+      "start": 24.5,
+      "end": 24.72
+    },
+    {
+      "word": "rata.",
+      "start": 24.72,
+      "end": 25.02
+    },
+    {
+      "word": "Kemiringan",
+      "start": 25.06,
+      "end": 26.32
+    },
+    {
+      "word": "2%",
+      "start": 26.32,
+      "end": 26.9
+    },
+    {
+      "word": "mengalirkan",
+      "start": 26.9,
+      "end": 27.5
+    },
+    {
+      "word": "air",
+      "start": 27.5,
+      "end": 27.74
+    },
+    {
+      "word": "ke",
+      "start": 27.74,
+      "end": 27.98
+    },
+    {
+      "word": "saluran",
+      "start": 27.98,
+      "end": 28.26
+    },
+    {
+      "word": "tepi,",
+      "start": 28.26,
+      "end": 29.42
+    },
+    {
+      "word": "menjaga",
+      "start": 29.42,
+      "end": 29.7
+    },
+    {
+      "word": "ban",
+      "start": 29.7,
+      "end": 29.86
+    },
+    {
+      "word": "tetap",
+      "start": 29.86,
+      "end": 30.22
+    },
+    {
+      "word": "menggigit",
+      "start": 30.22,
+      "end": 30.58
+    },
+    {
+      "word": "aspal",
+      "start": 30.58,
+      "end": 31.04
+    },
+    {
+      "word": "tanpa",
+      "start": 31.04,
+      "end": 31.58
+    },
+    {
+      "word": "selip",
+      "start": 31.58,
+      "end": 31.9
+    },
+    {
+      "word": "Di",
+      "start": 33.06,
+      "end": 33.28
+    },
+    {
+      "word": "sisi",
+      "start": 33.28,
+      "end": 33.52
+    },
+    {
+      "word": "lajur,",
+      "start": 33.52,
+      "end": 34.64
+    },
+    {
+      "word": "marka",
+      "start": 34.64,
+      "end": 34.96
+    },
+    {
+      "word": "gerigi",
+      "start": 34.96,
+      "end": 35.32
+    },
+    {
+      "word": "memperingatkan",
+      "start": 35.32,
+      "end": 36.14
+    },
+    {
+      "word": "roda",
+      "start": 36.14,
+      "end": 36.52
+    },
+    {
+      "word": "yang",
+      "start": 36.52,
+      "end": 36.72
+    },
+    {
+      "word": "melebar",
+      "start": 36.72,
+      "end": 37.1
+    },
+    {
+      "word": "Lengkung",
+      "start": 37.84,
+      "end": 38.3
+    },
+    {
+      "word": "median",
+      "start": 38.3,
+      "end": 38.66
+    },
+    {
+      "word": "beton",
+      "start": 38.66,
+      "end": 39
+    },
+    {
+      "word": "mengembalikan",
+      "start": 39,
+      "end": 39.64
+    },
+    {
+      "word": "arah",
+      "start": 39.64,
+      "end": 39.94
+    },
+    {
+      "word": "ban",
+      "start": 39.94,
+      "end": 40.12
+    },
+    {
+      "word": "Sementara",
+      "start": 40.12,
+      "end": 41.46
+    },
+    {
+      "word": "baja",
+      "start": 41.46,
+      "end": 41.78
+    },
+    {
+      "word": "guardrail",
+      "start": 41.78,
+      "end": 42.38
+    },
+    {
+      "word": "melentur",
+      "start": 42.38,
+      "end": 43.12
+    },
+    {
+      "word": "merdam",
+      "start": 43.12,
+      "end": 43.56
+    },
+    {
+      "word": "benturan",
+      "start": 43.56,
+      "end": 43.98
+    },
+    {
+      "word": "Saat",
+      "start": 45.1,
+      "end": 45.44
+    },
+    {
+      "word": "melayang",
+      "start": 45.44,
+      "end": 45.94
+    },
+    {
+      "word": "di",
+      "start": 45.94,
+      "end": 46.16
+    },
+    {
+      "word": "atas",
+      "start": 46.16,
+      "end": 46.36
+    },
+    {
+      "word": "kota,",
+      "start": 46.36,
+      "end": 47.52
+    },
+    {
+      "word": "beban",
+      "start": 47.52,
+      "end": 47.74
+    },
+    {
+      "word": "bertumpu",
+      "start": 47.74,
+      "end": 48.36
+    },
+    {
+      "word": "pada",
+      "start": 48.36,
+      "end": 48.66
+    },
+    {
+      "word": "tiang",
+      "start": 48.66,
+      "end": 48.96
+    },
+    {
+      "word": "pir",
+      "start": 48.96,
+      "end": 49.2
+    },
+    {
+      "word": "Segmen",
+      "start": 49.96,
+      "end": 50.5
+    },
+    {
+      "word": "box",
+      "start": 50.5,
+      "end": 50.8
+    },
+    {
+      "word": "girder",
+      "start": 50.8,
+      "end": 51.2
+    },
+    {
+      "word": "berongga",
+      "start": 51.2,
+      "end": 51.72
+    },
+    {
+      "word": "dirangkai",
+      "start": 51.72,
+      "end": 52.32
+    },
+    {
+      "word": "berurutan",
+      "start": 52.32,
+      "end": 52.78
+    },
+    {
+      "word": "lalu",
+      "start": 52.84,
+      "end": 53.86
+    },
+    {
+      "word": "ditarik",
+      "start": 53.86,
+      "end": 54.26
+    },
+    {
+      "word": "kabel",
+      "start": 54.26,
+      "end": 54.52
+    },
+    {
+      "word": "baja",
+      "start": 54.52,
+      "end": 54.78
+    },
+    {
+      "word": "prategang",
+      "start": 54.78,
+      "end": 55.3
+    },
+    {
+      "word": "di",
+      "start": 55.3,
+      "end": 55.46
+    },
+    {
+      "word": "dalamnya",
+      "start": 55.46,
+      "end": 55.88
+    },
+    {
+      "word": "agar",
+      "start": 55.88,
+      "end": 56.48
+    },
+    {
+      "word": "bentang",
+      "start": 56.48,
+      "end": 56.9
+    },
+    {
+      "word": "tetap",
+      "start": 56.9,
+      "end": 57.28
+    },
+    {
+      "word": "kaku.",
+      "start": 57.28,
+      "end": 58.1
+    },
+    {
+      "word": "Beton",
+      "start": 58.82,
+      "end": 59.04
+    },
+    {
+      "word": "dan",
+      "start": 59.04,
+      "end": 59.24
+    },
+    {
+      "word": "baja",
+      "start": 59.24,
+      "end": 59.56
+    },
+    {
+      "word": "juga",
+      "start": 59.56,
+      "end": 59.92
+    },
+    {
+      "word": "memuai",
+      "start": 59.92,
+      "end": 60.38
+    },
+    {
+      "word": "di",
+      "start": 60.38,
+      "end": 60.6
+    },
+    {
+      "word": "terik",
+      "start": 60.6,
+      "end": 60.78
+    },
+    {
+      "word": "siang,",
+      "start": 60.78,
+      "end": 61.72
+    },
+    {
+      "word": "lalu",
+      "start": 61.72,
+      "end": 61.88
+    },
+    {
+      "word": "menyusut",
+      "start": 61.88,
+      "end": 62.28
+    },
+    {
+      "word": "saat",
+      "start": 62.28,
+      "end": 62.5
+    },
+    {
+      "word": "dingin.",
+      "start": 62.5,
+      "end": 62.84
+    },
+    {
+      "word": "Celah",
+      "start": 63.74,
+      "end": 63.92
+    },
+    {
+      "word": "sambungan",
+      "start": 63.92,
+      "end": 64.4
+    },
+    {
+      "word": "bergigi",
+      "start": 64.4,
+      "end": 64.82
+    },
+    {
+      "word": "memberi",
+      "start": 64.82,
+      "end": 65.18
+    },
+    {
+      "word": "ruang",
+      "start": 65.18,
+      "end": 65.4
+    },
+    {
+      "word": "gerak.",
+      "start": 65.4,
+      "end": 66.18
+    },
+    {
+      "word": "Dan",
+      "start": 66.5,
+      "end": 66.64
+    },
+    {
+      "word": "itulah",
+      "start": 66.64,
+      "end": 67.02
+    },
+    {
+      "word": "asal",
+      "start": 67.02,
+      "end": 67.36
+    },
+    {
+      "word": "bunyi",
+      "start": 67.36,
+      "end": 67.6
+    },
+    {
+      "word": "ketukan",
+      "start": 67.6,
+      "end": 67.98
+    },
+    {
+      "word": "ritmis",
+      "start": 67.98,
+      "end": 68.4
+    },
+    {
+      "word": "di",
+      "start": 68.4,
+      "end": 68.66
+    },
+    {
+      "word": "bawah",
+      "start": 68.66,
+      "end": 68.84
+    },
+    {
+      "word": "roda.",
+      "start": 68.84,
+      "end": 69.1
+    },
+    {
+      "word": "Semua",
+      "start": 70.38,
+      "end": 70.68
+    },
+    {
+      "word": "rekayasa",
+      "start": 70.68,
+      "end": 71.18
+    },
+    {
+      "word": "ini",
+      "start": 71.18,
+      "end": 71.42
+    },
+    {
+      "word": "bertemu",
+      "start": 71.42,
+      "end": 71.86
+    },
+    {
+      "word": "di",
+      "start": 71.86,
+      "end": 72.1
+    },
+    {
+      "word": "simpang",
+      "start": 72.1,
+      "end": 72.46
+    },
+    {
+      "word": "susun",
+      "start": 72.46,
+      "end": 72.8
+    },
+    {
+      "word": "bertingkat.",
+      "start": 72.8,
+      "end": 73.24
+    },
+    {
+      "word": "Tikungan",
+      "start": 74.06,
+      "end": 74.44
+    },
+    {
+      "word": "remp",
+      "start": 74.44,
+      "end": 74.86
+    },
+    {
+      "word": "dimiringkan",
+      "start": 74.86,
+      "end": 75.32
+    },
+    {
+      "word": "untuk",
+      "start": 75.32,
+      "end": 75.58
+    },
+    {
+      "word": "mengimbangi",
+      "start": 75.58,
+      "end": 76.06
+    },
+    {
+      "word": "gaya",
+      "start": 76.06,
+      "end": 76.28
+    },
+    {
+      "word": "dorong",
+      "start": 76.28,
+      "end": 76.66
+    },
+    {
+      "word": "sehingga",
+      "start": 77.26,
+      "end": 77.68
+    },
+    {
+      "word": "arus",
+      "start": 77.68,
+      "end": 78.02
+    },
+    {
+      "word": "dari",
+      "start": 78.02,
+      "end": 78.26
+    },
+    {
+      "word": "berbagai",
+      "start": 78.26,
+      "end": 78.62
+    },
+    {
+      "word": "arah",
+      "start": 78.62,
+      "end": 79.02
+    },
+    {
+      "word": "mengalir",
+      "start": 79.02,
+      "end": 79.52
+    },
+    {
+      "word": "mulus",
+      "start": 79.52,
+      "end": 79.8
+    },
+    {
+      "word": "tanpa",
+      "start": 79.8,
+      "end": 80.22
+    },
+    {
+      "word": "lampu",
+      "start": 80.22,
+      "end": 80.5
+    },
+    {
+      "word": "merah.",
+      "start": 80.5,
+      "end": 80.82
+    },
+    {
+      "word": "Rekayasa",
+      "start": 82,
+      "end": 82.44
+    },
+    {
+      "word": "senyap",
+      "start": 82.44,
+      "end": 82.8
+    },
+    {
+      "word": "di",
+      "start": 82.8,
+      "end": 83.06
+    },
+    {
+      "word": "bawah",
+      "start": 83.06,
+      "end": 83.22
+    },
+    {
+      "word": "setiap",
+      "start": 83.22,
+      "end": 83.62
+    },
+    {
+      "word": "putaran",
+      "start": 83.62,
+      "end": 84
+    },
+    {
+      "word": "roda,",
+      "start": 84,
+      "end": 85.02
+    },
+    {
+      "word": "menjaga",
+      "start": 85.02,
+      "end": 85.26
+    },
+    {
+      "word": "jarak",
+      "start": 85.26,
+      "end": 85.6
+    },
+    {
+      "word": "ribuan",
+      "start": 85.6,
+      "end": 85.92
+    },
+    {
+      "word": "kilometer",
+      "start": 85.92,
+      "end": 86.4
+    },
+    {
+      "word": "tetap",
+      "start": 86.4,
+      "end": 87.02
+    },
+    {
+      "word": "terhubung",
+      "start": 87.02,
+      "end": 87.5
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 3.6999998,
+      "text": " Ribuan ton kendaraan melesat setiap hari di atas jalan tol.",
+      "tokens": [
+        50365,
+        38554,
+        6139,
+        2952,
+        17016,
+        2419,
+        282,
+        4795,
+        279,
+        267,
+        992,
+        72,
+        569,
+        33264,
+        1026,
+        412,
+        296,
+        361,
+        14163,
+        281,
+        75,
+        13,
+        50550
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08778798,
+      "compression_ratio": 1.6138614,
+      "no_speech_prob": 0.008911133
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.9,
+      "end": 8.84,
+      "text": " Di dasar terbawah, tanah dipadatkan agar tidak amblas.",
+      "tokens": [
+        50610,
+        8789,
+        1482,
+        289,
+        1796,
+        65,
+        1607,
+        545,
+        11,
+        7603,
+        545,
+        10460,
+        345,
+        267,
+        5225,
+        623,
+        289,
+        18943,
+        3913,
+        7743,
+        13,
+        50807
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08778798,
+      "compression_ratio": 1.6138614,
+      "no_speech_prob": 0.008911133
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 9.7,
+      "end": 15.099999,
+      "text": " Di atasnya tersusun batu pecah, pelat beton dengan batang dowel, dan lapisan aspal.",
+      "tokens": [
+        50850,
+        8789,
+        412,
+        296,
+        7457,
+        256,
+        433,
+        301,
+        409,
+        7362,
+        84,
+        520,
+        496,
+        71,
+        11,
+        6178,
+        267,
+        778,
+        266,
+        13877,
+        7362,
+        656,
+        9459,
+        338,
+        11,
+        3277,
+        13214,
+        14804,
+        16817,
+        304,
+        13,
+        51120
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08778798,
+      "compression_ratio": 1.6138614,
+      "no_speech_prob": 0.008911133
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 16.119999,
+      "end": 20.84,
+      "text": " Saat gandar truk melintas, tekanan berat disebar melebar membentuk kerucut.",
+      "tokens": [
+        51171,
+        6299,
+        267,
+        290,
+        474,
+        289,
+        504,
+        2034,
+        4795,
+        686,
+        296,
+        11,
+        535,
+        5225,
+        282,
+        5948,
+        267,
+        3814,
+        5356,
+        385,
+        306,
+        5356,
+        27942,
+        317,
+        2034,
+        19377,
+        1311,
+        325,
+        13,
+        51407
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08778798,
+      "compression_ratio": 1.6138614,
+      "no_speech_prob": 0.008911133
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 22.02,
+      "end": 25.06,
+      "text": " Saat hujan turun, badan jalan ternyata tidak rata.",
+      "tokens": [
+        51466,
+        6299,
+        267,
+        2137,
+        14763,
+        3243,
+        409,
+        11,
+        1578,
+        282,
+        361,
+        14163,
+        256,
+        1248,
+        88,
+        3274,
+        18943,
+        367,
+        3274,
+        13,
+        51618
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08778798,
+      "compression_ratio": 1.6138614,
+      "no_speech_prob": 0.008911133
+    },
+    {
+      "id": 5,
+      "seek": 2506,
+      "start": 25.06,
+      "end": 31.98,
+      "text": " Kemiringan 2% mengalirkan air ke saluran tepi, menjaga ban tetap menggigit aspal tanpa selip",
+      "tokens": [
+        50365,
+        30097,
+        5057,
+        282,
+        568,
+        4,
+        15330,
+        304,
+        347,
+        5225,
+        1988,
+        803,
+        1845,
+        12125,
+        535,
+        22630,
+        11,
+        1706,
+        73,
+        9286,
+        5643,
+        23319,
+        569,
+        15330,
+        70,
+        328,
+        270,
+        16817,
+        304,
+        7603,
+        4306,
+        5851,
+        647,
+        50711
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10353475,
+      "compression_ratio": 1.6465117,
+      "no_speech_prob": 0.012611389
+    },
+    {
+      "id": 6,
+      "seek": 2506,
+      "start": 31.98,
+      "end": 37.12,
+      "text": " Di sisi lajur, marka gerigi memperingatkan roda yang melebar",
+      "tokens": [
+        50711,
+        8789,
+        262,
+        8021,
+        635,
+        73,
+        374,
+        11,
+        1491,
+        64,
+        5713,
+        19789,
+        1334,
+        20055,
+        267,
+        5225,
+        744,
+        2675,
+        5581,
+        385,
+        306,
+        5356,
+        50968
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10353475,
+      "compression_ratio": 1.6465117,
+      "no_speech_prob": 0.012611389
+    },
+    {
+      "id": 7,
+      "seek": 2506,
+      "start": 37.12,
+      "end": 40.16,
+      "text": " Lengkung median beton mengembalikan arah ban",
+      "tokens": [
+        50968,
+        441,
+        1501,
+        40100,
+        26779,
+        778,
+        266,
+        1706,
+        432,
+        2504,
+        304,
+        16048,
+        15186,
+        71,
+        5643,
+        51120
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10353475,
+      "compression_ratio": 1.6465117,
+      "no_speech_prob": 0.012611389
+    },
+    {
+      "id": 8,
+      "seek": 2506,
+      "start": 40.16,
+      "end": 44.02,
+      "text": " Sementara baja guardrail melentur merdam benturan",
+      "tokens": [
+        51120,
+        318,
+        1712,
+        2419,
+        49427,
+        6290,
+        44765,
+        4795,
+        317,
+        374,
+        3551,
+        10170,
+        14075,
+        12125,
+        51313
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10353475,
+      "compression_ratio": 1.6465117,
+      "no_speech_prob": 0.012611389
+    },
+    {
+      "id": 9,
+      "seek": 2506,
+      "start": 44.02,
+      "end": 49.219997,
+      "text": " Saat melayang di atas kota, beban bertumpu pada tiang pir",
+      "tokens": [
+        51313,
+        6299,
+        267,
+        4795,
+        320,
+        656,
+        1026,
+        412,
+        296,
+        350,
+        5377,
+        11,
+        312,
+        5144,
+        50098,
+        1420,
+        84,
+        26069,
+        8757,
+        656,
+        13528,
+        51573
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10353475,
+      "compression_ratio": 1.6465117,
+      "no_speech_prob": 0.012611389
+    },
+    {
+      "id": 10,
+      "seek": 2506,
+      "start": 49.219997,
+      "end": 52.84,
+      "text": " Segmen box girder berongga dirangkai berurutan",
+      "tokens": [
+        51573,
+        21595,
+        2558,
+        2424,
+        14703,
+        1068,
+        5948,
+        556,
+        3680,
+        4746,
+        656,
+        74,
+        1301,
+        5948,
+        374,
+        30624,
+        51754
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.10353475,
+      "compression_ratio": 1.6465117,
+      "no_speech_prob": 0.012611389
+    },
+    {
+      "id": 11,
+      "seek": 5284,
+      "start": 52.84,
+      "end": 57.62,
+      "text": " lalu ditarik kabel baja prategang di dalamnya agar bentang tetap kaku.",
+      "tokens": [
+        50365,
+        287,
+        4929,
+        274,
+        3981,
+        1035,
+        350,
+        18657,
+        49427,
+        582,
+        2968,
+        656,
+        1026,
+        23063,
+        7457,
+        623,
+        289,
+        14075,
+        656,
+        23319,
+        569,
+        350,
+        15803,
+        13,
+        50604
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.1147324,
+      "compression_ratio": 1.6613545,
+      "no_speech_prob": 0.005138397
+    },
+    {
+      "id": 12,
+      "seek": 5284,
+      "start": 58.74,
+      "end": 62.9,
+      "text": " Beton dan baja juga memuai di terik siang, lalu menyusut saat dingin.",
+      "tokens": [
+        50660,
+        6279,
+        266,
+        3277,
+        49427,
+        14462,
+        1334,
+        84,
+        1301,
+        1026,
+        1796,
+        1035,
+        1511,
+        656,
+        11,
+        287,
+        4929,
+        46975,
+        301,
+        325,
+        23369,
+        21211,
+        259,
+        13,
+        50868
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.1147324,
+      "compression_ratio": 1.6613545,
+      "no_speech_prob": 0.005138397
+    },
+    {
+      "id": 13,
+      "seek": 5284,
+      "start": 63.68,
+      "end": 65.76,
+      "text": " Celah sambungan bergigi memberi ruang gerak.",
+      "tokens": [
+        50907,
+        19967,
+        545,
+        47822,
+        1063,
+        282,
+        5948,
+        70,
+        19789,
+        4006,
+        72,
+        5420,
+        656,
+        5713,
+        514,
+        13,
+        51011
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.1147324,
+      "compression_ratio": 1.6613545,
+      "no_speech_prob": 0.005138397
+    },
+    {
+      "id": 14,
+      "seek": 5284,
+      "start": 66.48,
+      "end": 69.12,
+      "text": " Dan itulah asal bunyi ketukan ritmis di bawah roda.",
+      "tokens": [
+        51047,
+        3394,
+        309,
+        425,
+        545,
+        382,
+        304,
+        6702,
+        8461,
+        14979,
+        22324,
+        11289,
+        45634,
+        1026,
+        40463,
+        545,
+        744,
+        2675,
+        13,
+        51179
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.1147324,
+      "compression_ratio": 1.6613545,
+      "no_speech_prob": 0.005138397
+    },
+    {
+      "id": 15,
+      "seek": 5284,
+      "start": 70.34,
+      "end": 73.28,
+      "text": " Semua rekayasa ini bertemu di simpang susun bertingkat.",
+      "tokens": [
+        51240,
+        14421,
+        4398,
+        319,
+        789,
+        9994,
+        7408,
+        50098,
+        37552,
+        1026,
+        1034,
+        79,
+        656,
+        3291,
+        409,
+        5948,
+        783,
+        20876,
+        13,
+        51387
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.1147324,
+      "compression_ratio": 1.6613545,
+      "no_speech_prob": 0.005138397
+    },
+    {
+      "id": 16,
+      "seek": 5284,
+      "start": 74.04,
+      "end": 76.68,
+      "text": " Tikungan remp dimiringkan untuk mengimbangi gaya dorong",
+      "tokens": [
+        51425,
+        15613,
+        1063,
+        282,
+        890,
+        79,
+        5013,
+        5057,
+        5225,
+        12711,
+        15330,
+        17306,
+        43481,
+        290,
+        4427,
+        26313,
+        556,
+        51557
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.1147324,
+      "compression_ratio": 1.6613545,
+      "no_speech_prob": 0.005138397
+    },
+    {
+      "id": 17,
+      "seek": 5284,
+      "start": 76.94,
+      "end": 80.86,
+      "text": " sehingga arus dari berbagai arah mengalir mulus tanpa lampu merah.",
+      "tokens": [
+        51570,
+        369,
+        571,
+        3680,
+        594,
+        301,
+        15597,
+        5948,
+        39923,
+        15186,
+        71,
+        15330,
+        304,
+        347,
+        14077,
+        301,
+        7603,
+        4306,
+        12684,
+        84,
+        3551,
+        545,
+        13,
+        51766
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.1147324,
+      "compression_ratio": 1.6613545,
+      "no_speech_prob": 0.005138397
+    },
+    {
+      "id": 18,
+      "seek": 8086,
+      "start": 80.86,
+      "end": 87.5,
+      "text": " Rekayasa senyap di bawah setiap putaran roda, menjaga jarak ribuan kilometer tetap terhubung",
+      "tokens": [
+        50365,
+        1300,
+        789,
+        9994,
+        3151,
+        88,
+        569,
+        1026,
+        40463,
+        545,
+        992,
+        72,
+        569,
+        829,
+        17142,
+        744,
+        2675,
+        11,
+        1706,
+        73,
+        9286,
+        15181,
+        514,
+        9162,
+        6139,
+        33795,
+        23319,
+        569,
+        1796,
+        71,
+        836,
+        1063,
+        50697
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.09532388,
+      "compression_ratio": 1.1341463,
+      "no_speech_prob": 0.00027418137
+    }
+  ]
+}
