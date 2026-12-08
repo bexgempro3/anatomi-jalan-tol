@@ -44,7 +44,7 @@ jobs:
       - name: Render 2x2 Style Reference
         if: ${{ inputs.mode == 'styleref' }}
         run: |
-          node tools/still.mjs . 78.0 66.1 56.0 14.2 --size 1280x720 --scale 0.75 --sheet style-ref.jpg --angle swangle
+          node tools/still.mjs . 78.0 66.1 17.6 1.5 --size 1280x720 --scale 0.75 --sheet style-ref.jpg --angle swangle
 
       - name: Upload Look-Dev Artifacts
         if: ${{ inputs.mode == 'lookdev' }}

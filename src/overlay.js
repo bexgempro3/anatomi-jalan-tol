@@ -203,7 +203,7 @@ export function createOverlayRenderer(canvas, vttCues = []) {
       drawCallouts(state.callouts, camera);
     }
 
-    // 4. Closing Title Hold (83.6s .. 90.0s, >= 6s hold)
+    // 4. Closing Title Hold (83.6s .. 90.0s, >= 6s hold) positioned cleanly in open morning sky
     if (t >= 83.6) {
       const aIn = smoothstep(83.6, 84.3, t);
       const drift = (1 - easeOutCubic(clamp((t - 83.6) / 0.7, 0, 1))) * 8;
@@ -211,8 +211,8 @@ export function createOverlayRenderer(canvas, vttCues = []) {
         kicker: "INFRASTRUKTUR TERPADU",
         title: "Anatomi Jalan Tol",
         subtitle: "Beban, drainase, keselamatan, dan jembatan layang",
-        x: 72,
-        y: 66 + drift,
+        x: 64,
+        y: 42 + drift,
       });
     }
 
