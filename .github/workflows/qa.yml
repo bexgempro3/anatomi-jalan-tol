@@ -35,7 +35,7 @@ jobs:
           pip install --quiet numpy scipy soundfile
           node tools/sfx.mjs get "highway traffic" --max-dur 25 --min-dur 3 --trim 0:18 --out assets/sfx/highway_amb.wav || true
           node tools/sfx.mjs get "rain pavement" --max-dur 25 --min-dur 3 --trim 0:14 --out assets/sfx/rain_amb.wav || true
-          node tools/sfx.mjs get "truck pass" --max-dur 12 --min-dur 0.8 --out assets/sfx/truck_pass.wav || true
+          node tools/sfx.mjs get "car passing" --max-dur 12 --min-dur 0.8 --trim 0:3 --out assets/sfx/vehicle_pass.wav || true
           node tools/sfx.mjs get "water drain" --max-dur 15 --min-dur 1 --trim 0:8 --out assets/sfx/water_flow.wav || true
           node tools/events.mjs . --out audio/events.json --angle swangle
           python3 audio/mix.py
