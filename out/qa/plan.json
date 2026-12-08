@@ -1,0 +1,32 @@
+{
+  "size": "1280x720",
+  "quality": 90,
+  "scenes": [
+    {
+      "sheet": "out/qa/scenes-1.jpg",
+      "frames": [1.5, 4.6, 7.2, 11.8, 14.4, 17.6, 20.4, 24.5, 28.8]
+    },
+    {
+      "sheet": "out/qa/scenes-2.jpg",
+      "frames": [31.5, 35.2, 39.4, 42.1, 47.0, 51.2, 55.6, 61.5, 65.9]
+    },
+    {
+      "sheet": "out/qa/scenes-3.jpg",
+      "frames": [67.8, 69.8, 71.8, 74.8, 77.5, 80.5, 83.2, 86.0, 89.2]
+    }
+  ],
+  "motion": [
+    {
+      "sheet": "out/qa/motion-1-loadcone.jpg",
+      "frames": [17.0, 17.2, 17.4, 17.6, 17.8, 18.0]
+    },
+    {
+      "sheet": "out/qa/motion-2-guardrail.jpg",
+      "frames": [41.7, 41.9, 42.1, 42.3, 42.5, 42.7]
+    },
+    {
+      "sheet": "out/qa/motion-3-joint.jpg",
+      "frames": [67.4, 67.6, 67.8, 68.0, 68.2, 68.4]
+    }
+  ]
+}

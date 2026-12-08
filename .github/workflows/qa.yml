@@ -18,8 +18,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install Node dependencies & Playwright Chromium
+      - name: Install FFmpeg, Node dependencies & Playwright Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright-core install chromium-headless-shell
 

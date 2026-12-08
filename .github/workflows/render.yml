@@ -24,8 +24,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies & Chromium
+      - name: Install FFmpeg, dependencies & Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright-core install chromium-headless-shell
           pip install --quiet numpy scipy soundfile
@@ -85,8 +86,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies & Chromium
+      - name: Install FFmpeg, dependencies & Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install
           npx playwright-core install chromium-headless-shell
 
@@ -117,6 +119,9 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: work
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
       - name: Concatenate Chunks & Two-Pass Loudnorm (-14 LUFS) Mux
         run: |

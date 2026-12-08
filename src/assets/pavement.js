@@ -338,10 +338,11 @@ export function createCutawayStage(textures) {
   const waterMat = new THREE.MeshPhysicalMaterial({
     color: PALETTE.WATER_BLUE,
     emissive: 0x1a4e73,
-    emissiveIntensity: 0.18,
+    emissiveIntensity: 0.22,
     roughness: 0.08,
-    metalness: 0.05,
-    transmission: 0.35,
+    metalness: 0.08,
+    clearcoat: 0.9,
+    clearcoatRoughness: 0.08,
     transparent: true,
     opacity: 0.0,
   });
